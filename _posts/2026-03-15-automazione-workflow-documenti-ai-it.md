@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Come Costruire un Workflow di Automazione Documenti con AI</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Un workflow di automazione documenti non è solo "l'AI legge il PDF". È un processo end-to-end che va dall'acquisizione del documento alla scrittura dei dati nel sistema finale, con validazione, gestione degli errori e revisione umana per i casi dubbi.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Un workflow di automazione documenti non è solo "l'AI legge il PDF". È un processo end-to-end che va dall'acquisizione del documento alla scrittura dei dati nel sistema finale, con validazione, gestione degli errori e revisione umana per i casi dubbi. Nel flusso DataUnchain l’archivio e la lettura AI si configurano separatamente. Prima di usare documenti aziendali reali, si verifica il deployment europeo del modello e il trattamento ammesso.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

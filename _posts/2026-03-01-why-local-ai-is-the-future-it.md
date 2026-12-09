@@ -12,7 +12,7 @@ description: "I servizi AI cloud sono comodi, ma che dire di privacy, costi e la
         <div class="mb-8">
             <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 1 Marzo 2026</span>
             <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Perché l'AI Locale è il Futuro per i Dati Aziendali</h1>
-            <p class="text-gray-400 text-lg leading-relaxed">Ogni volta che carichi una fattura su un servizio AI cloud, stai inviando i tuoi dati aziendali — partite IVA, nomi clienti, totali finanziari — attraverso server di terze parti. Per molte aziende, questo è inaccettabile.</p>
+            <p class="text-gray-400 text-lg leading-relaxed">Ogni volta che carichi una fattura su un servizio AI cloud, stai inviando i tuoi dati aziendali — partite IVA, nomi clienti, totali finanziari — attraverso server di terze parti. Per molte aziende, questo è inaccettabile. L’articolo racconta la fase originaria del progetto e i motivi per cui abbiamo sperimentato l’AI locale. Nell’applicazione attuale, l’archivio è separato dal motore di lettura e per la produzione è richiesto un deployment verificato su server europei.</p>
         </div>
 
         <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

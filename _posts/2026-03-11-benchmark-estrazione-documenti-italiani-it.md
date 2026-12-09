@@ -5,7 +5,7 @@ lang: it
 categories: blog
 date: 2026-03-11
 author: Antonio Trento
-description: "Benchmark scientifico di DataUnchain su 219 documenti aziendali italiani — fatture, buste paga, contratti, DDT — con ground truth verificata. 95.5% di accuratezza. $0.002 a documento. Zero cloud."
+description: "Benchmark scientifico di DataUnchain su 219 documenti aziendali italiani — fatture, buste paga, contratti, DDT — con ground truth verificata. 95.5% di accuratezza. $0.002 a documento nella configurazione storica del motore locale."
 ---
 
 <article class="pt-36 pb-20 px-6">
@@ -14,7 +14,7 @@ description: "Benchmark scientifico di DataUnchain su 219 documenti aziendali it
         <div class="mb-10">
             <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Benchmark &middot; 11 Marzo 2026</span>
             <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6 leading-tight">Abbiamo testato 219 documenti aziendali italiani su un&rsquo;AI offline. Ecco i numeri.</h1>
-            <p class="text-gray-400 text-lg leading-relaxed">Fatture, buste paga, contratti, DDT &mdash; 219 documenti con ground truth verificata, elaborati da DataUnchain VLM 7B che gira in locale su una GPU da $0.24/ora. Nessun cloud. Nessun abbonamento. Nessun dato che lascia la macchina.</p>
+            <p class="text-gray-400 text-lg leading-relaxed">Fatture, buste paga, contratti, DDT &mdash; 219 documenti con ground truth verificata, elaborati da DataUnchain VLM 7B che gira in locale su una GPU da $0.24/ora. I risultati si riferiscono al motore locale usato nel benchmark storico. Per la produzione, l’applicazione attuale richiede un servizio di lettura AI verificato su server europei.</p>
         </div>
 
         <div class="relative rounded-2xl overflow-hidden mb-12" style="background: linear-gradient(135deg, #0D9488 0%, #10B981 50%, #F59E0B 100%);">

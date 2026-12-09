@@ -13,7 +13,7 @@ description: "The real reasons AI document automation projects fail: PDF quality
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Analysis · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Why Most Document Automation Projects Fail (and How to Fix Them)</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">After seeing dozens of document automation projects — some successful, many not — the failure patterns are not random. They repeat. The same mistakes appear in enterprise automation projects, startup products, and in-house IT initiatives alike. This article names them specifically, explains why they happen, and describes what the successful projects do differently.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">After seeing dozens of document automation projects — some successful, many not — the failure patterns are not random. They repeat. The same mistakes appear in enterprise automation projects, startup products, and in-house IT initiatives alike. This article names them specifically, explains why they happen, and describes what the successful projects do differently. For a DataUnchain project, deployment checks cover the installation’s archive and the verified European processing boundary required for production reading.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -261,7 +261,7 @@ description: "The real reasons AI document automation projects fail: PDF quality
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">They Deploy On-Premise for Documents with PII</h3>
 
-      <p>Successful projects with sensitive documents deploy on-premise AI from day one. They do not start with a cloud API and plan to migrate later — migration is more disruptive than starting correctly. The on-premise architecture with a local vision-language model (our proprietary VLM via Ollama) is production-ready and requires no ongoing API costs.</p>
+      <p>Successful projects establish the processing boundary before using sensitive documents. Check where the pages will be read, which provider terms apply and who can access the results. DataUnchain keeps originals in its installation and requires a verified model deployment on European servers for production. Measure service usage, review time and total cost during the test phase.</p>
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">They Pilot in Parallel Before Replacing the Existing Process</h3>
 
@@ -363,7 +363,7 @@ DEPLOYMENT
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

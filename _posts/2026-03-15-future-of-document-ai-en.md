@@ -13,7 +13,7 @@ description: "Where document AI is heading: autonomous pipelines, agentic proces
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Thought Leadership · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">The Future of Document AI: Autonomous Document Pipelines</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">We are at an inflection point in document processing. The shift from reactive pipelines to autonomous, agentic systems is not a distant possibility — it is underway now. This is what the next five years look like: where the technology is going, why on-premise will win in regulated industries, and what businesses need to do today to be ready.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">We are at an inflection point in document processing. The shift from reactive pipelines to autonomous, agentic systems is not a distant possibility — it is underway now. This is what the next five years look like: where the technology is going, why on-premise will win in regulated industries, and what businesses need to do today to be ready. The discussion of local vision models reflects the technology explored in the original article. Live use of the current DataUnchain reading engine requires a verified European deployment.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -232,7 +232,7 @@ description: "Where document AI is heading: autonomous pipelines, agentic proces
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

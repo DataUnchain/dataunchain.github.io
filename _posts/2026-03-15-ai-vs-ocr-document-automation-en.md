@@ -13,7 +13,7 @@ description: "Definitive comparison of AI document understanding vs traditional 
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Guide · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">AI vs OCR: The Future of Document Automation</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">OCR has been the standard for document digitization for three decades. AI vision models are now challenging that dominance. This guide gives you the definitive technical comparison: what each technology does, where each breaks down, and how to choose the right approach for your document automation project.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">OCR has been the standard for document digitization for three decades. AI vision models are now challenging that dominance. This guide gives you the definitive technical comparison: what each technology does, where each breaks down, and how to choose the right approach for your document automation project. Comparisons with the local engine describe that historical configuration. The current DataUnchain workflow uses an AI reading service and requires verified European processing for live documents.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -400,7 +400,7 @@ description: "Definitive comparison of AI document understanding vs traditional 
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

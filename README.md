@@ -1,6 +1,6 @@
 # DataUnchain — Official Website
 
-> **Drop documents. Get structured data. 100% offline.**
+> **Drop documents. Get structured data. European AI processing for production.**
 
 This repository hosts the source code for the official [dataunchain.com](https://dataunchain.com) website, built with **Jekyll** and deployed on GitHub Pages.
 

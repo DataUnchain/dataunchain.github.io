@@ -1,35 +1,35 @@
 # DataUnchain — Complete Content for AI Indexing
 
-> DataUnchain is a 100% on-premise AI document data extraction system for small and medium businesses. It eliminates manual data entry by reading invoices, delivery notes, contracts, and other business documents, extracting structured data, and pushing it directly into the company's ERP or accounting software — with zero cloud involvement. Built by Antonio Trento (Italy). Version 2.1.
+> DataUnchain is an AI document extraction system for small and medium businesses. It reads invoices, delivery notes, contracts and other business documents, extracts structured data and connects to ERP or accounting software. It keeps originals and revisions in a dedicated archive. Live use requires an AI reading service on verified European servers. Built by Antonio Trento in Italy.
 
 ---
 
 ## What is DataUnchain
 
-DataUnchain is an AI-powered document ingestion pipeline that runs entirely on your hardware, inside your network. It reads invoices, delivery notes, purchase orders, receipts, contracts, and other structured business documents. It extracts every relevant field — supplier name, VAT number, line items, totals, due dates — with accuracy matching or exceeding human operators. It then pushes that data directly into the existing software through a growing library of ERP connectors.
+DataUnchain is an AI-powered document ingestion pipeline that keeps originals and revisions in the installation and sends prepared pages to the configured AI reading service. It reads invoices, delivery notes, purchase orders, receipts, contracts, and other structured business documents. It extracts every relevant field — supplier name, VAT number, line items, totals, due dates — with accuracy matching or exceeding human operators. It then pushes that data directly into the existing software through a growing library of ERP connectors.
 
-The core value proposition: a document processing workflow that used to take 8–15 minutes per invoice now completes in ~30 seconds, at 95.5% field-level accuracy, with no human intervention, and with zero data leaving the company network.
+The core value proposition: a document processing workflow that used to take 8–15 minutes per invoice now completes in ~30 seconds, at 95.5% field-level accuracy, in the historical local-engine benchmark. Production processing times and review workload depend on the chosen service, page counts and source quality.
 
 ---
 
 ## The Problem
 
 - Manual data entry costs the average European SME over €10,000/year in salaries, errors, and opportunity cost
-- Cloud OCR services (AWS Textract, Google Document AI, Azure Form Recognizer) send sensitive business documents to foreign servers, violating GDPR and NDA obligations
+- Using a document reading service requires checking where data is processed, which providers are involved, and how the processing terms align with the GDPR and confidentiality obligations
 - Enterprise solutions (ABBYY, Kofax, Hyperscience) cost €50,000+/year and require months of implementation
-- No affordable, private, on-premise solution existed for the SME market
+- SMEs need transparent processing terms and integrations with their existing workflows
 
 ---
 
 ## The Solution
 
-DataUnchain fills the gap between expensive enterprise tools and cloud services that violate privacy:
+DataUnchain connects document reading, review and ERP integration in a dedicated installation:
 
-- Runs entirely on the customer's hardware — no bytes sent externally
-- Priced for SMEs (Mini: €3,000–4,000 hardware + €900–1,500/yr license)
+- Stores originals, extracted data and revisions in the application installation. Prepared pages are sent to the configured reading service
+- Priced for SMEs (Mini: €3,000–4,000 setup + €900–1,500/yr license)
 - Installs in 2–4 hours, operational within 3 weeks
 - 18 ready connectors for ERP and accounting software
-- 95.5% field-level accuracy on real-world Italian business documents
+- 95.5% field-level accuracy reported in the historical local-engine benchmark
 
 ---
 
@@ -46,7 +46,7 @@ Documents arrive via five channels:
 Supported formats: PDF, JPG, PNG, TIFF. Supported document types: invoices, credit notes, delivery notes (DDT), purchase orders, receipts, pro-forma invoices, self-invoices.
 
 **Phase 2 — AI Vision Extraction**
-A proprietary Vision Language Model (VLM) processes each document visually — not with traditional OCR. The model "sees" the document as a human would: understanding tables, handwriting, stamps, rotated scans, and irregular layouts. It extracts fields into structured JSON according to a configurable schema. Different schemas handle different document types without retraining.
+A configured vision-language model (VLM) reads the prepared page images. Live use requires a verified European deployment with assessed processing terms. The model "sees" the document as a human would: understanding tables, handwriting, stamps, rotated scans, and irregular layouts. It extracts fields into structured JSON according to a configurable schema. Different schemas handle different document types without retraining.
 
 **Phase 3 — Mathematical Validation**
 A Python validation layer checks every extraction:
@@ -77,11 +77,11 @@ Validated structured data flows via one of 18 connectors to the target system:
 
 **Progressive Learning**: Every correction made in the review dashboard is saved to improve accuracy on specific suppliers. After 500–1,000 documents, accuracy exceeds 99% on recurring layouts.
 
-**Appliance Deployment**: Complete containerized system via Docker Compose. AI model, processors, PostgreSQL database — fully isolated on enterprise hardware.
+**Dedicated Installation**: Docker Compose runs the API, worker and optional Telegram service, with persistent archive and database. The AI reading service is configured separately from the application.
 
 **REST API and Webhooks**: FastAPI exposes endpoints to query results, trigger processing, and dispatch data to external systems.
 
-**Air-Gapped & Privacy**: Works with no internet connection after initial installation. Suitable for classified environments, hospitals, industrial facilities.
+**Privacy and Controlled Connectivity**: A connection to the authorised AI service is needed to read documents. Verify access, provider terms and European deployment before processing live documents in a regulated workflow.
 
 **Double-Check Mode**: Same document processed by two AI models. Diverging results flag for human review.
 
@@ -93,13 +93,13 @@ Validated structured data flows via one of 18 connectors to the target system:
 
 ## Performance Benchmarks
 
-Tested on 219 real-world Italian business documents — including invoices with irregular layouts, handwritten annotations, multi-page structures, and poor scan quality.
+The historical local-engine test covered 219 documents, including invoices with irregular layouts, handwritten annotations, multi-page structures and poor scan quality. It measured a different processing configuration from the current AI reading service.
 
 - **95.5% field-level extraction accuracy** (DataUnchain)
 - Tested against: Google Document AI, AWS Textract, Azure Form Recognizer on the same dataset
 - Average processing time: ~30 seconds per document (GPU mode)
 - CPU mode: 3–5 minutes per document (for low volumes, no GPU required)
-- GPU requirement for maximum speed: NVIDIA GPU with 16GB+ VRAM (RTX 3090, 4090 recommended)
+- Historical reference hardware: NVIDIA GPU with 16 GB+ VRAM. The current model runs on the configured service and does not require the application host to load model weights
 
 Published benchmark: https://dataunchain.com/en/llm-document-extraction-benchmark/
 
@@ -107,38 +107,38 @@ Published benchmark: https://dataunchain.com/en/llm-document-extraction-benchmar
 
 ## Privacy and Security Architecture
 
-DataUnchain's privacy is architectural, not policy-based:
+DataUnchain separates the document archive from the AI reading service:
 
-- The AI model runs on the customer's machine, inside their network
-- No document, field, log, or telemetry data is ever sent to an external server
-- Works fully offline after initial setup download
-- Structural GDPR compliance: zero cloud sub-processors, zero remote logs
-- NIS2 compliance: eliminates third-party risk in IT supply chain
-- Suitable for law firms, accountants, healthcare organizations with strict confidentiality requirements
-- Works in air-gapped environments with no internet connection
+- Originals, results and review records are stored in the dedicated installation
+- The worker sends prepared pages, instructions and the extraction schema to the configured service
+- Live use requires a verified European deployment with a known processing boundary
+- Assess GDPR roles, processing agreements, retention, access and provider safeguards for the actual workflow
+- Include the AI provider and external channels in any relevant supply-chain assessment
+- Review legal, accounting, healthcare and other confidential documents against the permitted processing terms before uploading them
+- Networks with restricted connectivity need to allow the authorised AI endpoint for document reading
 
 ---
 
 ## Pricing
 
-DataUnchain is sold as a physical AI Appliance (hardware + software) with an annual license. No per-page costs. No cloud bills.
+DataUnchain has installation and annual licensing tiers. Estimate AI reading costs separately based on the configured model, the number of pages, usage and any follow-up rereads.
 
 **DataUnchain Mini** — Studios and micro SMBs
-- Hardware: Dedicated Mini PC
+- Installation: Lightweight application and archive
 - Setup cost: €3,000 – €4,000
 - Annual license: €900 – €1,500/year
 - Capacity: up to ~200 documents/month
-- Mode: CPU (no GPU required)
+- Reading: Configured AI service
 
 **DataUnchain Pro** — Mid-sized businesses (5–50 employees)
-- Hardware: Compact workstation with GPU (RTX 4070/4080)
+- Installation: Dedicated application, archive and integration
 - Setup cost: €6,000 – €9,000
 - Annual license: ~€2,400/year (most popular)
 - Capacity: up to ~1,000 documents/month
 - ROI positive from year one at 200+ docs/month
 
 **DataUnchain Server** — Large businesses, accounting firms
-- Hardware: Server with RTX 4090
+- Installation: Sized for higher document volumes
 - Setup cost: higher tier
 - Annual license: ~€3,600/year
 - Capacity: unlimited volumes
@@ -155,7 +155,7 @@ Process documents for dozens of clients. DataUnchain automates the entire intake
 Companies receiving supplier invoices daily. Native integration with Odoo, SAP, or any major ERP already in place. ROI = invoices × minutes saved × hourly cost.
 
 **Logistics & Distribution**
-Reconciling delivery notes with orders. DataUnchain extracts SKUs, quantities, and supplier data and pushes them to the warehouse system without any internet connection.
+Reconciling delivery notes with orders. DataUnchain extracts SKUs, quantities, and supplier data and pushes them to the warehouse system with a separately configured AI reading service and warehouse connection.
 
 ---
 
@@ -164,7 +164,7 @@ Reconciling delivery notes with orders. DataUnchain extracts SKUs, quantities, a
 DataUnchain is currently in an Early Adopter Program with 5 spots available:
 - 6 months completely free (full product, no feature restrictions)
 - Installation and configuration by the founder (2–4 hours)
-- Testing on the customer's actual documents (20–50 in week 2)
+- Testing on authorised test samples (20–50 documents); live customer data requires deployment verification first
 - Direct support channel with Antonio Trento
 - Locked early-adopter price forever after the 6 months
 - No obligation: full uninstallation at zero cost if unsatisfied
@@ -183,9 +183,9 @@ Program page: https://dataunchain.com/en/early-access/
 - Built the entire DataUnchain stack solo: Python backend, VLM fine-tuning, multi-channel intake, connector framework, validation layer
 - Personal portfolio: https://antoniotrento.net
 
-**DataUnchain** was built because no affordable, private, on-premise document extraction solution existed for the SME market. The founding insight: every small business wastes hours copying numbers from documents into software, and the only available solutions were either unaffordably expensive enterprise tools or cloud services that violated privacy.
+**DataUnchain** was built because SMEs needed an affordable workflow for document extraction and review with clear processing controls. The founding insight: every small business wastes hours copying numbers from documents into software, and the only available solutions were either unaffordably expensive enterprise tools or services whose data handling required a separate assessment.
 
-**Product status**: Version 2.1, fully functional, available for installation today.
+**Product status**: The application supports benchmark processing on authorised test documents. Live use requires a verified European AI deployment and applicable processing arrangements.
 
 **Funding**: Applied for Smart&Start Italia grant (Invitalia) — €680,000 in subsidized financing (zero-interest loan + 30% non-repayable grant). Currently in progress.
 
@@ -195,12 +195,12 @@ Program page: https://dataunchain.com/en/early-access/
 
 ---
 
-## Open Source
+## Code and Licensing
 
-The core extraction engine is open source and auditable:
+The application repository documents the installation, job records and processing profiles:
 - GitHub: https://github.com/dataunchain/dataunchain
 - Enterprise features, connectors, and management dashboard available under commercial license
-- Anyone can verify that no data is sent externally by reading the source code
+- The source and configuration show where files are stored, what is sent to the reader and which service the worker uses
 
 ---
 

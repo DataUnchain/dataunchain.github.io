@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">LLM Locale per l'Elaborazione Documenti Aziendali: Privacy, Performance e Costi</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Ogni fattura che carichi su un servizio AI cloud contiene dati sensibili: P.IVA del fornitore, importi, condizioni commerciali. Per molte aziende italiane, questo è un problema di compliance. L'alternativa è eseguire l'AI in locale.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Ogni fattura che carichi su un servizio AI cloud contiene dati sensibili: P.IVA del fornitore, importi, condizioni commerciali. Per molte aziende italiane, questo è un problema di compliance. L'alternativa è eseguire l'AI in locale. La guida descrive l’alternativa con modelli locali, sperimentata nelle prime fasi del progetto. Il flusso DataUnchain attuale usa un servizio di lettura AI e richiede un deployment europeo verificato per la produzione.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
@@ -188,7 +188,7 @@ author: Antonio Trento
     </div>
 
     <div class="mt-12 pt-8 border-t border-white/10 text-center">
-      <p class="text-gray-400 mb-4">DataUnchain gira completamente on-premise. Nessun dato lascia la tua infrastruttura.</p>
+      <p class="text-gray-400 mb-4">DataUnchain conserva originali e revisioni nell’installazione. Per la produzione, la lettura AI richiede un servizio verificato su server europei.</p>
       <a href="/it/" class="inline-block bg-brand-teal text-white font-bold px-8 py-3 rounded-xl hover:bg-brand-tealLight transition-colors">Scopri come funziona →</a>
     </div>
   </div>

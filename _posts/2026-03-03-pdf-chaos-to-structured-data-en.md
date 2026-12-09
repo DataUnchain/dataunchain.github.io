@@ -12,7 +12,7 @@ description: "A practical walkthrough: how DataUnchain transforms a stack of mes
         <div class="mb-8">
             <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · March 3, 2026</span>
             <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">From PDF Chaos to Structured Data in Seconds</h1>
-            <p class="text-gray-400 text-lg leading-relaxed">You have 200 supplier invoices on your desk. Each one has a different format. Normally, this means a full day of manual data entry. With DataUnchain, it takes 3 minutes.</p>
+            <p class="text-gray-400 text-lg leading-relaxed">You have 200 supplier invoices on your desk. Each one has a different format. Normally, this means a full day of manual data entry. With DataUnchain, it takes 3 minutes. In the current workflow, DataUnchain keeps originals and revisions in the installation. Prepared pages are sent to the configured reading service, which requires a verified European processing boundary for production.</p>
         </div>
 
         <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

@@ -1,12 +1,12 @@
 title: "DataUnchain"
-description: "DataUnchain — L’AI privata per documenti e processi. Analizza fatture e contratti, estrae dati strutturati e si collega al tuo gestionale. 100% offline."
+description: "DataUnchain — L’AI privata per documenti e processi. Analizza i documenti aziendali, estrae dati strutturati e si collega al tuo gestionale. Per la produzione è previsto un motore di lettura AI su server europei, con trattamento dei dati disciplinato dal GDPR."
 baseurl: ""
 url: "https://dataunchain.com"
 
 author:
   name: "Antonio Trento"
   email: "info@antoniotrento.net"
-  bio: "AI Engineer & Developer — Building local-first AI data extraction systems"
+  bio: "AI Engineer & Developer — Building AI data extraction systems with dedicated archives and European document processing for production"
 
 og_image: "/assets/images/og-images/default-og-image.jpg"
 
@@ -20,9 +20,9 @@ plugins:
 
 faq:
   - question: "Devo avere un cloud per usare DataUnchain?"
-    answer: "No. DataUnchain è una AI Appliance, un ecosistema hardware e software che viene installato direttamente nella tua infrastruttura aziendale."
+    answer: "L'applicazione e l'archivio possono essere installati nella tua infrastruttura aziendale. Per leggere i documenti in produzione, DataUnchain richiede un servizio AI su server europei con un perimetro di trattamento verificato."
   - question: "Ha bisogno di accesso a internet?"
-    answer: "No. DataUnchain funziona 100% offline, ideale per ambienti air-gapped o con severe policy sulla privacy."
+    answer: "Sì. Il motore di lettura AI richiede una connessione al servizio di elaborazione. Per la produzione è previsto un deployment europeo verificato, con accessi e condizioni di trattamento da definire per l'installazione."
   - question: "Che tipo di documenti gestisce?"
     answer: "Fatture, contratti, bolle doganali, referti medici in formati PDF, JPG, PNG e TIFF. Può elaborare documenti strutturati, non strutturati o compilati a mano."
   - question: "I numeri estratti sono affidabili?"
@@ -41,11 +41,11 @@ popup:
   url: "mailto:info@dataunchain.com?subject=Richiesta%20Demo%20—%20DataUnchain"
   en:
     title: "Automate Your Data Entry"
-    body: "DataUnchain analyzes documents and integrates directly with your enterprise ERP. 100% private, zero cloud costs."
+    body: "DataUnchain analyzes documents and integrates directly with your enterprise ERP. European AI processing is required for production, with document access and retention defined for your installation."
     button: "Request a Demo"
   it:
     title: "Automatizza il tuo Data Entry"
-    body: "DataUnchain analizza i documenti aziendali e li inserisce direttamente nel tuo gestionale ERP. 100% privato, zero cloud."
+    body: "DataUnchain analizza i documenti aziendali e li inserisce direttamente nel tuo gestionale ERP. Per la produzione è prevista la lettura AI su server europei, con accessi e conservazione definiti per la tua installazione."
     button: "Richiedi una Demo"
 
 permalink: "/:categories/:title/"
@@ -57,15 +57,15 @@ include:
   - robots.txt
 
 keywords:
-  - local ai
+  - european document ai
   - document extraction
   - data structuring
   - VLM
-  - ollama
-  - offline ai
+  - cloud inference
+  - eu data processing
   - enterprise ai
   - docker
   - enterprise
-  - on-premise
+  - dedicated installation
   - ocr alternative
 

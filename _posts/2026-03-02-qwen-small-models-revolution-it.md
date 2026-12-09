@@ -12,7 +12,7 @@ description: "Come i Vision Language Model da 4B parametri offrono oggi prestazi
         <div class="mb-8">
             <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 2 Marzo 2026</span>
             <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">La Rivoluzione dei Modelli Piccoli: Come l'AI Locale Ha Recuperato</h1>
-            <p class="text-gray-400 text-lg leading-relaxed">Un anno fa serviva una GPU da $10.000 per eseguire un modello vision-language decente. Oggi, VLM compatti da 4B parametri girano su un MacBook Air e superano i giganti da 80B dell'anno scorso.</p>
+            <p class="text-gray-400 text-lg leading-relaxed">Un anno fa serviva una GPU da $10.000 per eseguire un modello vision-language decente. Oggi, VLM compatti da 4B parametri girano su un MacBook Air e superano i giganti da 80B dell'anno scorso. Gli esempi si riferiscono alla sperimentazione con modelli locali. Nella configurazione attuale di DataUnchain, la produzione richiede un servizio di lettura AI su server europei verificati.</p>
         </div>
 
         <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
@@ -32,8 +32,8 @@ description: "Come i Vision Language Model da 4B parametri offrono oggi prestazi
                 <li>🔷 <strong class="text-white">Modelli MoE (30B+)</strong> — Per carichi enterprise su RTX 3090/4090 o Apple Silicon.</li>
             </ul>
 
-            <h2 class="text-2xl font-black font-display text-white">DataUnchain + VLM proprietario = accoppiata perfetta</h2>
-            <p>DataUnchain usa il nostro Vision Language Model proprietario tramite <a href="https://ollama.com" class="text-brand-tealLight hover:underline">Ollama</a> per elaborare documenti in locale. Scegli la dimensione del modello in base al tuo hardware — dal Raspberry Pi nel magazzino alla workstation nello studio commercialista.</p>
+            <h2 class="text-2xl font-black font-display text-white">Le prime prove locali di DataUnchain</h2>
+            <p>La prima configurazione di DataUnchain usava un modello di visione tramite <a href="https://ollama.com" class="text-brand-tealLight hover:underline">Ollama</a> per leggere i documenti in locale. Il dimensionamento del modello dipendeva dall’hardware disponibile. Oggi DataUnchain usa un servizio di lettura AI e richiede un deployment europeo verificato per la produzione.</p>
         </div>
 
         <div class="mt-12 pt-8 border-t border-white/10 text-center">

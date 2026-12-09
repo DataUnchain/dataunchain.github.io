@@ -12,7 +12,7 @@ description: "How 4B-parameter Vision Language Models now deliver performance th
         <div class="mb-8">
             <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · March 2, 2026</span>
             <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">The Small Models Revolution: How Local AI Caught Up</h1>
-            <p class="text-gray-400 text-lg leading-relaxed">A year ago, you needed a $10,000 GPU to run a decent vision-language model. Today, compact 4B-parameter VLMs run on a MacBook Air and outperform last year's 80B giants.</p>
+            <p class="text-gray-400 text-lg leading-relaxed">A year ago, you needed a $10,000 GPU to run a decent vision-language model. Today, compact 4B-parameter VLMs run on a MacBook Air and outperform last year's 80B giants. The examples come from experiments with local models. The current DataUnchain configuration requires a verified AI reading deployment on European servers for production.</p>
         </div>
 
         <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
@@ -34,7 +34,7 @@ description: "How 4B-parameter Vision Language Models now deliver performance th
             </ul>
 
             <h2 class="text-2xl font-black font-display text-white">DataUnchain + proprietary VLM = perfect match</h2>
-            <p>DataUnchain uses our proprietary Vision Language Model via <a href="https://ollama.com" class="text-brand-tealLight hover:underline">Ollama</a> to process documents locally. You choose the model size based on your hardware — from a Raspberry Pi in a warehouse to a workstation in an accounting firm.</p>
+            <p>DataUnchain’s early configuration used a vision-language model via <a href="https://ollama.com" class="text-brand-tealLight hover:underline">Ollama</a> to process documents locally. Model size depended on the available hardware. The current DataUnchain workflow uses an AI reading service and requires a verified European deployment for production.</p>
         </div>
 
         <div class="mt-12 pt-8 border-t border-white/10 text-center">

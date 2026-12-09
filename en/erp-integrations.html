@@ -3,7 +3,7 @@ layout: default
 title: "ERP & Management Software Integrations — DataUnchain"
 lang: en
 locale: en_US
-description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpot, TeamSystem, Zucchetti, and 18+ connectors. Automate document-to-ERP data flow with on-premise AI."
+description: "DataUnchain integrates with Odoo, SAP, Salesforce, HubSpot, TeamSystem, Zucchetti and other ERP connectors. Dedicated archive and European AI reading for production."
 ---
 
 <!-- Hero -->
@@ -20,7 +20,7 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
       <span class="gradient-text">Your ERP.</span>
     </h1>
     <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-      DataUnchain extracts structured data from any document and pushes it directly into your management software — invoices, delivery notes, contracts, purchase orders. No copy-paste. No intermediary. No cloud dependency.
+      DataUnchain extracts structured data from business documents and sends it to your management software: invoices, delivery notes, contracts and purchase orders. The installation manages the connector and review workflow. For production, document reading requires a verified service on European servers.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="#how-it-works" class="inline-flex items-center gap-2 px-8 py-3 bg-brand-surface border border-brand-teal/30 text-brand-tealLight font-bold rounded-full hover:border-brand-teal/60 transition-all">
@@ -64,9 +64,9 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-10">
             <p class="text-xs font-bold uppercase tracking-widest text-brand-tealLight mb-3">One pipeline</p>
-            <h2 class="text-3xl font-black font-display">From document to your ERP.<br><span class="gradient-text">Automatic. On-premise. No middleware.</span></h2>
+            <h2 class="text-3xl font-black font-display">From document to your ERP.<br><span class="gradient-text">AI reading, reviewed data, direct integration.</span></h2>
         </div>
-        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: document in, on-premise AI, structured data into ERP"></object>
+        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: document in, AI reading on European servers, structured data into ERP"></object>
     </div>
 </section>
 
@@ -92,7 +92,7 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
         <div class="text-3xl mb-3">👁️</div>
         <div class="text-brand-tealLight font-bold text-xs uppercase tracking-widest mb-2">Step 2</div>
         <h3 class="font-bold font-display text-sm mb-2">AI Vision</h3>
-        <p class="text-gray-500 text-xs">Our proprietary VLM reads the document visually — no OCR, no templates. Tables, stamps, handwriting: all understood.</p>
+        <p class="text-gray-500 text-xs">The configured vision model reads the prepared page images — no OCR, no templates. Tables, stamps, handwriting: all understood.</p>
       </div>
       <div class="card-glow bg-brand-dark rounded-3xl p-6 text-center">
         <div class="text-3xl mb-3">🧮</div>
@@ -255,7 +255,7 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
 
     <div class="bg-brand-emerald/10 border border-brand-emerald/20 rounded-2xl p-6 mt-10">
       <strong class="text-brand-emeraldLight">ENTERPRISE NOTE:</strong>
-      <p class="text-gray-300 mt-2">Both Odoo and SAP Business One adapters support running behind corporate proxies, VPNs, and firewalls. Because DataUnchain runs entirely on-premise, there are no outbound data flows to external servers. The ERP adapter communicates over your internal network only. This architecture satisfies IT security requirements at enterprise-grade organisations and eliminates the need for firewall exceptions or cloud-to-on-premise tunnels.</p>
+      <p class="text-gray-300 mt-2">Odoo and SAP Business One adapters can use the ERP connection authorised by your IT team, including corporate proxies or VPNs where required. The connector’s route to the ERP is separate from the worker’s connection to the reading service. Verify both routes and require a verified European deployment for production inference.</p>
     </div>
   </div>
 </section>
@@ -485,8 +485,8 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
 
       <div class="card-glow bg-brand-dark rounded-3xl p-8">
         <div class="text-3xl mb-4">🏠</div>
-        <h3 class="text-lg font-bold mb-3 font-display">100% On-Premise</h3>
-        <p class="text-gray-500 text-sm">Every component runs on your hardware. The AI model, the processing pipeline, the database, and all ERP adapters — nothing leaves your network. Your invoices, contracts, and financial documents never touch an external server. This is not a marketing claim; it is an architectural constraint enforced by the Docker deployment model.</p>
+        <h3 class="text-lg font-bold mb-3 font-display">Dedicated Application Archive</h3>
+        <p class="text-gray-500 text-sm">Originals, structured data and revisions are kept in the installation. The worker sends prepared pages to the configured service for reading, then the operator can review the output. Production requires a verified deployment on European servers. The connector uses the data intended for the target system over the ERP connection configured for that integration.</p>
       </div>
 
       <div class="card-glow bg-brand-dark rounded-3xl p-8">
@@ -504,7 +504,7 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
       <div class="card-glow bg-brand-dark rounded-3xl p-8">
         <div class="text-3xl mb-4">🔒</div>
         <h3 class="text-lg font-bold mb-3 font-display">GDPR by Design</h3>
-        <p class="text-gray-500 text-sm">No data processor agreements needed for AI extraction because there is no external data processor. DataUnchain operates as an on-premise tool under your direct control. Personal data in documents (employee names, bank details, health information) never leaves your perimeter. Audit logs are stored locally. Data retention policies are configurable per document type.</p>
+        <p class="text-gray-500 text-sm">Reading a document involves sending prepared pages to the AI service. Review the provider and processing terms, the actual European deployment for production, retention and any separately authorised channels. Application audit records stay in the installation and support verification of the document and its revisions.</p>
       </div>
 
       <div class="card-glow bg-brand-dark rounded-3xl p-8">
@@ -613,7 +613,7 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
           <span class="text-brand-tealLight text-xl font-light">+</span>
         </summary>
         <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-          <p>For ERPs with existing adapters (Odoo, SAP B1, Fatture in Cloud, TeamSystem, etc.), setup typically takes 1 to 3 business days. This includes installing the DataUnchain appliance, configuring the ERP adapter with connection credentials and field mappings, running a test batch of 20-50 documents, reviewing results with your team, and going live. For the Webhook and CSV adapters, setup can be completed in under a day since no ERP-specific configuration is needed. Custom adapter development for unlisted ERPs takes 5 to 15 business days depending on the complexity of the target system's API.</p>
+          <p>For ERPs with existing adapters (Odoo, SAP B1, Fatture in Cloud, TeamSystem, etc.), setup typically takes 1 to 3 business days. This includes setting up the DataUnchain installation and verifying the reading service, configuring the ERP adapter with connection credentials and field mappings, running a test batch of 20-50 documents, reviewing results with your team, and going live. For the Webhook and CSV adapters, setup can be completed in under a day since no ERP-specific configuration is needed. Custom adapter development for unlisted ERPs takes 5 to 15 business days depending on the complexity of the target system's API.</p>
         </div>
       </details>
 
@@ -666,7 +666,7 @@ description: "DataUnchain natively integrates with Odoo, SAP, Salesforce, HubSpo
           Request Early Access
         </a>
       </div>
-      <p class="text-gray-600 text-xs mt-6">18 connectors. On-premise AI. Your data stays yours.</p>
+      <p class="text-gray-600 text-xs mt-6">18 connectors. Dedicated archive. European AI processing for production.</p>
     </div>
   </div>
 </section>

@@ -12,7 +12,7 @@ description: "Cloud AI services are convenient, but what about privacy, costs, a
         <div class="mb-8">
             <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · March 1, 2026</span>
             <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Why Local AI is the Future for Enterprise Data</h1>
-            <p class="text-gray-400 text-lg leading-relaxed">Every time you upload an invoice to a cloud AI service, you're sending your business data — VAT numbers, client names, financial totals — through third-party servers. For many businesses, this is a non-starter.</p>
+            <p class="text-gray-400 text-lg leading-relaxed">Every time you upload an invoice to a cloud AI service, you're sending your business data — VAT numbers, client names, financial totals — through third-party servers. For many businesses, this is a non-starter. This article describes the project’s early experiments with local AI and the reasons behind them. The current application separates its archive from the reading service and requires a verified European deployment for production.</p>
         </div>
 
         <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

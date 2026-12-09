@@ -13,7 +13,7 @@ description: "Complete breakdown of the enterprise document AI stack in 2026: in
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Architecture · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">The Enterprise Document AI Stack (2026)</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">Every enterprise receives documents — invoices, contracts, delivery notes, purchase orders, pay slips. The question is no longer whether to automate document processing, but how to build a stack that is accurate, resilient, and auditable at scale. This guide breaks down every layer of the 2026 enterprise document AI stack, what tools exist at each layer, and how they connect.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">Every enterprise receives documents — invoices, contracts, delivery notes, purchase orders, pay slips. The question is no longer whether to automate document processing, but how to build a stack that is accurate, resilient, and auditable at scale. This guide breaks down every layer of the 2026 enterprise document AI stack, what tools exist at each layer, and how they connect. Local model sizing examples describe the earlier configuration. The current DataUnchain stack uses a separately configured AI reading service with a verified European deployment required for production.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -123,7 +123,7 @@ Mistral Pixtral — Mistral's document-capable VLM
 GPT-4o         — Cloud VLM (OpenAI) — highest accuracy
 Gemini 1.5 Pro — Cloud VLM (Google) — long context
 vLLM           — High-throughput inference server (on-premise)
-DataUnchain    — Orchestrated Ollama inference with schema enforcement</pre></div>
+DataUnchain    — Configured AI reading service with schema enforcement</pre></div>
 
       <div class="bg-brand-teal/10 border border-brand-teal/20 rounded-2xl p-6 my-8">
         <strong class="text-brand-tealLight">KEY INSIGHT:</strong>
@@ -312,8 +312,8 @@ Sheets:        Google Sheets</pre></div>
       </div>
 
       <h2 class="text-2xl font-black font-display text-white mt-12 mb-4">How DataUnchain Covers All 7 Layers</h2>
-      <p>DataUnchain is designed as a complete, on-premise document AI platform that implements all 7 layers of the stack described in this guide. Rather than requiring an engineering team to assemble 7 different tools and integrate them, DataUnchain ships as a single deployable system.</p>
-      <p>The ingestion layer handles email (IMAP), REST API uploads, folder watchdog, and messaging platforms. The preprocessing layer renders PDFs via Poppler and applies image normalization. The AI extraction layer runs our proprietary VLM via Ollama with schema-enforced JSON output. The validation layer checks mathematical consistency, format compliance, and assigns confidence scores. The orchestration layer provides rule-based routing and dead-letter queue handling. The integration layer ships 18 production adapters covering CRM, ERP, files, and notifications. The storage layer persists documents, results, and feedback in local SQLite or PostgreSQL.</p>
+      <p>DataUnchain connects document intake, AI reading, validation and integration. The application stores files and revisions in its own installation, while the configured service reads prepared pages. Live use requires a verified European AI deployment. Rather than requiring an engineering team to assemble 7 different tools and integrate them, DataUnchain ships as a single deployable system.</p>
+      <p>The ingestion layer handles email (IMAP), REST API uploads, folder watchdog, and messaging platforms. The preprocessing layer renders PDFs via Poppler and applies image normalization. The AI extraction layer calls the configured vision model and validates the structured JSON output. The validation layer checks mathematical consistency, format compliance, and assigns confidence scores. The orchestration layer provides rule-based routing and dead-letter queue handling. The integration layer ships 18 production adapters covering CRM, ERP, files, and notifications. The storage layer persists documents, results, and feedback in local SQLite or PostgreSQL.</p>
       <p>Everything runs on your infrastructure. No document leaves your perimeter. No subscription fee scales with volume.</p>
 
       <h2 class="text-2xl font-black font-display text-white mt-12 mb-4">Frequently Asked Questions</h2>
@@ -338,7 +338,7 @@ Sheets:        Google Sheets</pre></div>
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

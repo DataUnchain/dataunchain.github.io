@@ -13,7 +13,7 @@ description: "Deep technical dive into AI document processing architecture: inge
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Architecture · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">AI Document Processing Architecture for Enterprise Systems</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">A technical reference for architects and engineers building production-grade AI document processing systems. Covers the complete architecture from multi-channel ingestion through vision AI inference, mathematical validation, enterprise integration, and deployment — with diagrams and design rationale for each decision.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">A technical reference for architects and engineers building production-grade AI document processing systems. Covers the complete architecture from multi-channel ingestion through vision AI inference, mathematical validation, enterprise integration, and deployment — with diagrams and design rationale for each decision. Some examples below document the original stack. The current installation separates document storage from the AI reading service, with a verified European deployment required for production.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -27,7 +27,7 @@ description: "Deep technical dive into AI document processing architecture: inge
 
       <div class="bg-brand-teal/10 border border-brand-teal/20 rounded-2xl p-6 my-8">
         <strong class="text-brand-tealLight">KEY INSIGHT:</strong>
-        <p class="text-gray-300 mt-2">The hard constraint shaping every architectural decision in DataUnchain is this: no document leaves the on-premise environment. The AI model runs locally. The storage is local. The integrations go outbound to target systems, but no document content travels to any cloud service. This constraint eliminates entire categories of simpler cloud-native architectures and forces every component to be deployable and maintainable on-premise.</p>
+        <p class="text-gray-300 mt-2">This article illustrates DataUnchain’s historical on-premise architecture, where the model and archive were deployed together. The current workflow stores originals and revisions in the dedicated installation and uses a separate AI service for reading pages. Live use requires a verified deployment on European servers and processing terms appropriate to the workflow.</p>
       </div>
 
       <h2 class="text-2xl font-black font-display text-white mt-12 mb-4">2. System Architecture Diagram</h2>
@@ -775,7 +775,7 @@ Throughput scaling options:
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

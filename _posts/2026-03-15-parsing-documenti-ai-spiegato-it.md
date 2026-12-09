@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Il Parsing di Documenti con AI Spiegato: Da PDF a Dati Strutturati</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Ogni azienda riceve documenti in formati diversi: PDF nativi, scansioni, foto, XML. Il document parsing è il processo che trasforma questi documenti in dati strutturati utilizzabili dai sistemi informatici. Ecco come funziona con l'AI moderna.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Ogni azienda riceve documenti in formati diversi: PDF nativi, scansioni, foto, XML. Il document parsing è il processo che trasforma questi documenti in dati strutturati utilizzabili dai sistemi informatici. Ecco come funziona con l'AI moderna. Gli esempi illustrano come i modelli di visione estraggono dati strutturati. Per la produzione, DataUnchain richiede un servizio AI verificato su server europei.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
@@ -164,7 +164,7 @@ Rispondi SOLO con il JSON, senza testo aggiuntivo.</code></pre>
     </div>
 
     <div class="mt-12 pt-8 border-t border-white/10 text-center">
-      <p class="text-gray-400 mb-4">DataUnchain usa il nostro VLM proprietario con schema enforcement automatico per ogni tipo di documento.</p>
+      <p class="text-gray-400 mb-4">DataUnchain usa un modello di visione configurabile con output strutturato. Il servizio di lettura per la produzione richiede un deployment su server europei verificati.</p>
       <a href="/it/" class="inline-block bg-brand-teal text-white font-bold px-8 py-3 rounded-xl hover:bg-brand-tealLight transition-colors">Prova DataUnchain →</a>
     </div>
   </div>

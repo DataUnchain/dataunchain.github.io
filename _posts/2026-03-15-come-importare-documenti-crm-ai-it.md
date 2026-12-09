@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Come Importare Documenti nel CRM Automaticamente con l'AI</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Ogni contratto firmato, ogni ordine ricevuto, ogni fattura emessa contiene informazioni che dovrebbero essere nel CRM. Ma quasi nessuno le inserisce manualmente. L'AI può farlo automaticamente, con accuratezza superiore al 95%.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Ogni contratto firmato, ogni ordine ricevuto, ogni fattura emessa contiene informazioni che dovrebbero essere nel CRM. Ma quasi nessuno le inserisce manualmente. L'AI può farlo automaticamente, con accuratezza superiore al 95%. Nella configurazione attuale di DataUnchain, il collegamento al CRM e quello al servizio AI hanno destinazioni distinte. Per la lettura in produzione serve un deployment su server europei verificati.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

@@ -3,7 +3,7 @@ layout: default
 title: "Data Processing — DataUnchain"
 lang: en
 locale: en_US
-description: "DataUnchain Data Processing Agreement — no DPA needed because no data ever leaves your machine."
+description: "DataUnchain data processing — dedicated archive, AI reading and verification of the European deployment and applicable production agreements."
 ---
 
 <section class="pt-36 pb-10 px-6 bg-brand-dark">
@@ -12,7 +12,7 @@ description: "DataUnchain Data Processing Agreement — no DPA needed because no
             class="inline-block px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold tracking-widest uppercase mb-6">
             📋 Data Processing</div>
         <h1 class="text-5xl font-black font-display mb-6">Data Processing</h1>
-        <p class="text-gray-400 text-lg">Why DataUnchain doesn't need a DPA</p>
+        <p class="text-gray-400 text-lg">How to review processing agreements for your installation</p>
     </div>
 </section>
 
@@ -20,45 +20,42 @@ description: "DataUnchain Data Processing Agreement — no DPA needed because no
     <div class="max-w-3xl mx-auto prose prose-invert prose-lg text-gray-300 leading-relaxed space-y-8">
 
         <div class="bg-green-500/5 border border-green-500/20 rounded-2xl p-6 mb-8">
-            <h3 class="text-green-400 font-black font-display text-lg mb-3">🛡️ No DPA Required</h3>
-            <p class="text-gray-400 text-sm mb-0"><strong class="text-white">DataUnchain is 100% self-hosted.</strong> No
-                data is transmitted to the Author or any third party. There is no data processing relationship — you are
-                both the data controller and processor. A Data Processing Agreement is therefore not applicable.</p>
+            <h3 class="text-green-400 font-black font-display text-lg mb-3">🛡️ Data Processing Agreements</h3>
+            <p class="text-gray-400 text-sm mb-0"><strong class="text-white">The archive stays in the installation. The configured AI service reads the pages.</strong> Live documents require a verified deployment on European servers. When a provider processes personal data on behalf of the controller, roles and processing agreements need to be established for that installation. This page describes the technical workflow.</p>
         </div>
 
-        <h2 class="text-2xl font-black font-display text-white">How is this different from cloud services?</h2>
-        <p>When you use cloud-based document processing (AWS Textract, Google Doc AI, etc.), your data is sent to their
-            servers. Under GDPR, this creates a data processing relationship requiring a DPA.</p>
+        <h2 class="text-2xl font-black font-display text-white">Which services process your documents?</h2>
+        <p>The reading engine receives prepared pages, the schema and extraction instructions. The original and review history remain in the installation’s archive. For production, check the provider, actual processing geography, retention and any separately configured channels.</p>
         <p>With DataUnchain:</p>
         <ul class="space-y-2 text-gray-400">
-            <li>✅ All AI inference runs <strong class="text-white">on your device</strong></li>
-            <li>✅ Your documents stay <strong class="text-white">on your device</strong></li>
-            <li>✅ Extracted data is stored <strong class="text-white">on your device</strong></li>
-            <li>✅ No network connection is required</li>
-            <li>✅ No sub-processors involved</li>
+            <li>✅ Production AI reading requires <strong class="text-white">a verified European deployment</strong></li>
+            <li>✅ Document originals stay <strong class="text-white">in the installation’s archive</strong></li>
+            <li>✅ Extracted data and revisions are kept <strong class="text-white">in installation storage</strong></li>
+            <li>✅ The connection to the reading service is authorised</li>
+            <li>✅ Providers and sub-processors are reviewed</li>
         </ul>
 
         <h2 class="text-2xl font-black font-display text-white">GDPR Data Flow</h2>
         <div class="bg-brand-dark rounded-2xl p-6 border border-white/5 text-sm font-mono text-center space-y-3">
             <div class="text-gray-400">📄 Your Documents</div>
-            <div class="text-brand-tealLight">↓ <span class="text-xs text-gray-600">(local filesystem)</span></div>
-            <div class="text-gray-400">🐳 DataUnchain (Docker on your machine)</div>
-            <div class="text-brand-tealLight">↓ <span class="text-xs text-gray-600">(internal Docker network)</span>
+            <div class="text-brand-tealLight">↓ <span class="text-xs text-gray-600">(original kept in the archive)</span></div>
+            <div class="text-gray-400">🐳 DataUnchain prepares the pages for reading</div>
+            <div class="text-brand-tealLight">↓ <span class="text-xs text-gray-600">(authorised AI service, European for production)</span>
             </div>
-            <div class="text-gray-400">💾 PostgreSQL + Excel (local volumes)</div>
-            <div class="mt-4 text-green-400 font-bold text-xs">⛔ Nothing leaves your infrastructure</div>
+            <div class="text-gray-400">💾 Result, revisions and CSV in the installation</div>
+            <div class="mt-4 text-green-400 font-bold text-xs">🔒 The archive and reading service have separate processing boundaries</div>
         </div>
 
         <h2 class="text-2xl font-black font-display text-white">For regulated industries</h2>
-        <p>DataUnchain is particularly suited for sectors where data cannot leave the premises:</p>
+        <p>In regulated industries, assess whether documents can be sent to a reading service for each workflow:</p>
         <ul class="space-y-2 text-gray-400">
-            <li><strong class="text-white">Healthcare:</strong> Patient records, lab results — air-gapped deployment
+            <li><strong class="text-white">Healthcare:</strong> Patient records and lab results, subject to approval for the specific processing
             </li>
-            <li><strong class="text-white">Legal:</strong> Client-attorney privilege preserved — zero cloud exposure
+            <li><strong class="text-white">Legal:</strong> Confidential documents, subject to professional obligations and provider terms
             </li>
-            <li><strong class="text-white">Finance:</strong> Trade secrets, compliance documents — full data sovereignty
+            <li><strong class="text-white">Finance:</strong> Trade secrets and compliance records, with defined access and retention
             </li>
-            <li><strong class="text-white">Government:</strong> Classified or sensitive documents — deploy on-premise
+            <li><strong class="text-white">Government:</strong> Classified or sensitive documents, subject to network rules and processing authorisation
             </li>
         </ul>
 

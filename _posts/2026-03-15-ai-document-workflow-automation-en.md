@@ -13,7 +13,7 @@ description: "Step-by-step guide to building an AI document workflow automation 
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Guide · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">How to Build an AI Document Workflow Automation System</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">Document workflow automation is not a single product you install — it is a system you design. This guide walks IT managers and business analysts through every decision, from inventorying document types to go-live, with three detailed real-world workflow examples and a framework for measuring ROI.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">Document workflow automation is not a single product you install — it is a system you design. This guide walks IT managers and business analysts through every decision, from inventorying document types to go-live, with three detailed real-world workflow examples and a framework for measuring ROI. In DataUnchain, document storage and AI reading are configured separately. Before sending live business documents, verify the reading service’s European deployment and the processing terms.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -244,7 +244,7 @@ DDT arrives (scan from warehouse staff via app upload)
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

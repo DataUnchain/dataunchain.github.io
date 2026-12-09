@@ -86,8 +86,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
             v2.1 &mdash; Current State
         </h2>
         <p class="text-gray-500 mb-12 max-w-2xl">
-            March 2026. This is what DataUnchain can do <em>today</em>. Every feature below has been validated on real
-            Italian invoices and deployed on-premise with early testers.
+            March 2026. This is what DataUnchain can do <em>today</em>. These milestones bring together work validated in different phases of the project, from early on-premise tests to the current reading service.
         </p>
 
         <div class="grid md:grid-cols-2 gap-6">
@@ -96,7 +95,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                 <div class="flex items-start gap-4">
                     <span class="text-emerald-400 text-xl mt-1">&#x2714;&#xFE0F;</span>
                     <div>
-                        <h3 class="text-lg font-bold font-display mb-2">Proprietary VLM Extraction</h3>
+                        <h3 class="text-lg font-bold font-display mb-2">Document Extraction with a Vision Model</h3>
                         <p class="text-gray-500 text-sm">Our proprietary Vision-Language Model reads invoices, delivery notes, and receipts
                             directly from images &mdash; no OCR layer required. It handles rotated scans, stamps, handwriting, and complex table layouts.</p>
                     </div>
@@ -141,9 +140,8 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                 <div class="flex items-start gap-4">
                     <span class="text-emerald-400 text-xl mt-1">&#x2714;&#xFE0F;</span>
                     <div>
-                        <h3 class="text-lg font-bold font-display mb-2">Docker-Based Appliance</h3>
-                        <p class="text-gray-500 text-sm">Complete containerised stack: VLM engine, processor, PostgreSQL, hot-folder watcher.
-                            Runs on a single GPU-equipped machine. Zero cloud dependency, absolute data privacy.</p>
+                        <h3 class="text-lg font-bold font-display mb-2">Dedicated Docker Installation</h3>
+                        <p class="text-gray-500 text-sm">Containerised application services for the API, worker, queue and archive. The configured AI service reads the pages. A verified European deployment is required before processing live documents.</p>
                     </div>
                 </div>
             </div>
@@ -218,8 +216,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                     <span class="text-brand-tealLight text-xl mt-1">&#x1F6E0;&#xFE0F;</span>
                     <div>
                         <h3 class="text-lg font-bold font-display mb-2">One-Click Onboarding Wizard</h3>
-                        <p class="text-gray-500 text-sm">A guided setup experience that walks new users through GPU detection, Docker health checks,
-                            model download, and the first test extraction &mdash; all from a single web interface.</p>
+                        <p class="text-gray-500 text-sm">A guided setup that checks container health, configures the reading service and verifies the first extraction using an authorised test document.</p>
                     </div>
                 </div>
             </div>
@@ -316,9 +313,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                     <span class="text-brand-emeraldLight text-xl mt-1">&#x1F4CB;</span>
                     <div>
                         <h3 class="text-lg font-bold font-display mb-2">Batch Processing Engine</h3>
-                        <p class="text-gray-500 text-sm">Queue hundreds of documents at once. The engine distributes work across available
-                            GPU resources, parallelises extraction, and reports results via a progress webhook. Perfect for
-                            month-end invoice dumps or bulk migrations from paper archives.</p>
+                        <p class="text-gray-500 text-sm">Queue hundreds of documents at once. The engine can use parallel jobs within the limits of the configured model profile and report progress as the batch runs. Measure page volume, usage and review time, whether for month-end invoices or a migration from paper archives.</p>
                     </div>
                 </div>
             </div>
@@ -417,7 +412,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                         <h3 class="text-lg font-bold font-display mb-2">Multi-Tenant Architecture</h3>
                         <p class="text-gray-500 text-sm">A single DataUnchain instance can now serve multiple organisations with complete data
                             isolation. Each tenant gets its own extraction schemas, learning history, user roles, and API keys. Ideal for
-                            accounting firms managing dozens of client companies from one appliance.</p>
+                            accounting firms managing dozens of client companies from one installation.</p>
                     </div>
                 </div>
             </div>
@@ -426,7 +421,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                     <span class="text-yellow-400 text-xl mt-1">&#x1F4CB;</span>
                     <div>
                         <h3 class="text-lg font-bold font-display mb-2">Hybrid OCR Fallback</h3>
-                        <p class="text-gray-500 text-sm">For edge cases where our proprietary VLM cannot confidently extract a field &mdash; think severely
+                        <p class="text-gray-500 text-sm">For edge cases where the configured vision model cannot confidently extract a field &mdash; think severely
                             damaged documents or handwritten notes on thermal paper &mdash; a secondary OCR engine kicks in as a
                             fallback. The system merges both outputs and surfaces the highest-confidence result.</p>
                     </div>
@@ -513,9 +508,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
                 <div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl mb-6">&#x2601;&#xFE0F;</div>
                 <h3 class="text-lg font-bold font-display mb-3">Hybrid SaaS Model</h3>
-                <p class="text-gray-500 text-sm">A managed cloud option for businesses that want DataUnchain without managing hardware.
-                    Your data stays encrypted and isolated; the VLM runs on dedicated GPU instances in European data centres.
-                    On-premise remains the default for privacy-first customers.</p>
+                <p class="text-gray-500 text-sm">A managed installation is planned for businesses that prefer to delegate application hosting. The customer can define where originals and results are stored. AI reading for production requires a verified deployment on European servers, with the processing boundary assessed independently of the archive.</p>
             </div>
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
                 <div class="w-12 h-12 rounded-2xl bg-purple-500/20 flex items-center justify-center text-2xl mb-6">&#x1F1EE;&#x1F1F9;</div>
@@ -624,8 +617,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                         <span class="text-sm text-gray-500">March 2026</span>
                     </div>
                     <h3 class="text-xl font-bold font-display mb-2">v2.1 &mdash; Foundation</h3>
-                    <p class="text-gray-500 text-sm">Proprietary VLM extraction, mathematical validation, Fattura Elettronica adapter,
-                        Progressive Learning v1, Docker appliance, hot-folder and REST API, multi-schema config, RPA vision engine.</p>
+                    <p class="text-gray-500 text-sm">Vision model extraction, mathematical validation, Fattura Elettronica adapter, Progressive Learning v1, Docker installation, hot-folder and REST API, multi-schema configuration and vision-guided RPA.</p>
                 </div>
             </div>
 
@@ -724,13 +716,11 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
 
             <details class="group card-glow bg-brand-dark rounded-3xl">
                 <summary class="flex items-center justify-between cursor-pointer p-6 text-lg font-bold font-display">
-                    Will the on-premise model always be available?
+                    Can I keep the archive in my own infrastructure?
                     <span class="text-gray-600 group-open:rotate-45 transition-transform text-2xl">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">
-                    Yes. On-premise deployment is a core architectural principle, not a temporary concession. Even when we introduce a
-                    managed cloud option in 2027, the self-hosted appliance will remain first-class. We believe data sovereignty is
-                    non-negotiable for many businesses, and we will never force a cloud dependency.
+                    The application and archive can be installed in your own infrastructure. The configured AI service reads the pages, and live business documents require a verified European processing deployment. The managed option on the roadmap concerns how the application is hosted. Where you retain originals remains a separate decision from how the model reads them.
                 </div>
             </details>
 
@@ -740,10 +730,7 @@ description: "DataUnchain roadmap: from v2.1 to v3.0. New integrations, advanced
                     <span class="text-gray-600 group-open:rotate-45 transition-transform text-2xl">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-500 text-sm leading-relaxed">
-                    We are committed to keeping the minimum hardware requirements reasonable. Currently, DataUnchain runs on a single
-                    machine with an NVIDIA GPU (16 GB+ VRAM recommended). As we add features like batch processing and per-supplier
-                    fine-tuning, you may benefit from more VRAM (24 GB+), but the base extraction pipeline will continue to work on
-                    16 GB cards. The Kubernetes-based HA deployment in v3.0 is optional and designed for high-volume environments.
+                    The application host needs CPU, memory and storage for the queue, page preparation, database and archive. The vision model runs on the configured AI service. For high-volume use, size the application for page count and operator load, then confirm the model service’s limits and turnaround. Verify availability and recovery requirements for the complete workflow.
                 </div>
             </details>
 

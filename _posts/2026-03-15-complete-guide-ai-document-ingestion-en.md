@@ -13,7 +13,7 @@ description: "Everything you need to know about AI document ingestion: architect
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Guide · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">The Complete Guide to AI Document Ingestion: Architecture, Tools, and Workflows</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">This guide covers every layer of an AI document ingestion system — from how raw PDFs enter the pipeline to how structured data lands in your ERP. Written for engineers, architects, and technical decision-makers who need to understand what actually happens inside these systems, not just the marketing summary.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">This guide covers every layer of an AI document ingestion system — from how raw PDFs enter the pipeline to how structured data lands in your ERP. Written for engineers, architects, and technical decision-makers who need to understand what actually happens inside these systems, not just the marketing summary. The local GPU examples in this guide describe the original configuration. DataUnchain’s current workflow separates the archive from AI reading and requires a verified European deployment for production.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -508,14 +508,14 @@ def validate_invoice_math(extracted: dict) -> ValidationResult:
       <p>DataUnchain includes 18 output adapters covering: ERP systems (SAP Business One, Odoo, Zucchetti, TeamSystem, Mexal), CRM systems (Salesforce, HubSpot), productivity platforms (Airtable, Notion, Microsoft 365), file outputs (CSV, Excel, FatturaPA XML), notifications (Email, Slack, Teams), automation (RPA Playwright), and general-purpose integration (Webhook). Custom adapters can be implemented by extending the base adapter class.</p>
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">What is the cost per document processed?</h3>
-      <p>For on-premise deployment with DataUnchain, there are no per-document API costs — the AI model runs locally. The effective cost per document is hardware depreciation plus electricity, which for a typical deployment works out to well under €0.01 per document. Compare this to cloud AI APIs ($0.01–0.05 per page) or manual data entry (€0.50–2.00 per document including labor).</p>
+      <p>In the historical local setup, model processing costs came from hardware and electricity. In the current workflow, estimate AI reading costs from the authorised profile, page counts, usage and any follow-up rereads. For a useful comparison with other services or manual entry, include the time required to review the extracted data and produce an approved result.</p>
 
     </div>
 
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

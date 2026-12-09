@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Lo Stack AI per Documenti Enterprise nel 2026: Architettura Completa</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Non esiste un unico tool che risolve tutto. Un sistema AI per documenti enterprise è composto da 7 layer distinti, ognuno con le proprie scelte tecnologiche. Questa guida ti aiuta a capire ogni layer e a scegliere gli strumenti giusti.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Non esiste un unico tool che risolve tutto. Un sistema AI per documenti enterprise è composto da 7 layer distinti, ognuno con le proprie scelte tecnologiche. Questa guida ti aiuta a capire ogni layer e a scegliere gli strumenti giusti. Gli esempi sui modelli locali descrivono una delle architetture considerate. DataUnchain usa ora un servizio di lettura configurato separatamente, con un deployment europeo verificato come requisito di produzione.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

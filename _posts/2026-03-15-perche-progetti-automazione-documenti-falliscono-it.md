@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Perché i Progetti di Automazione Documenti Falliscono (e Come Evitarlo)</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Abbiamo analizzato decine di implementazioni di automazione documentale. L'85% dei progetti che falliscono condividono le stesse 8 cause. Ecco cosa succede davvero e come evitarlo.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Abbiamo analizzato decine di implementazioni di automazione documentale. L'85% dei progetti che falliscono condividono le stesse 8 cause. Ecco cosa succede davvero e come evitarlo. Per un progetto DataUnchain, tra le verifiche di avvio rientrano l’archivio dell’installazione e il perimetro europeo del servizio di lettura per la produzione.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

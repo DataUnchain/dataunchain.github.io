@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">AI vs OCR per l'Automazione dei Documenti Aziendali: Il Confronto Definitivo</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">L'OCR esiste da 30 anni. L'AI document understanding è esplosa negli ultimi 3. Qual è la differenza reale? Quando ha senso usare l'una o l'altra? E perché molti sistemi "AI" sono in realtà ancora OCR con qualche regola in più?</p>
+      <p class="text-gray-400 text-lg leading-relaxed">L'OCR esiste da 30 anni. L'AI document understanding è esplosa negli ultimi 3. Qual è la differenza reale? Quando ha senso usare l'una o l'altra? E perché molti sistemi "AI" sono in realtà ancora OCR con qualche regola in più? I confronti con il motore locale si riferiscono a quella configurazione. Il flusso attuale di DataUnchain usa un servizio di lettura AI e richiede server europei verificati per la produzione.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
@@ -33,7 +33,7 @@ author: Antonio Trento
       <p>Per estrarre dati strutturati con l'OCR, serve uno strato aggiuntivo di regole: "il campo totale si trova sempre in basso a destra", "l'IVA è sempre preceduta dalla parola 'IVA'". Queste regole funzionano bene per template fissi, ma si rompono non appena cambia il layout.</p>
 
       <h2 class="text-2xl font-black font-display text-white">Come funziona un Vision Language Model</h2>
-      <p>Un VLM come il nostro VLM proprietario non "legge" il documento carattere per carattere. Lo <em>vede</em> come lo vede un umano: come un'immagine con struttura visiva, colori, disposizione degli elementi, relazioni spaziali tra i campi.</p>
+      <p>Un modello di visione come quello configurato in DataUnchain non "legge" il documento carattere per carattere. Lo <em>vede</em> come lo vede un umano: come un'immagine con struttura visiva, colori, disposizione degli elementi, relazioni spaziali tra i campi.</p>
 
       <p>Il processo:</p>
       <ol class="space-y-2 text-gray-400 list-decimal list-inside">

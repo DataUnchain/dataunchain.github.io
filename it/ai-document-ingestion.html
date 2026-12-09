@@ -3,7 +3,7 @@ layout: default
 title: "Acquisizione Documenti con AI per Sistemi Enterprise — DataUnchain"
 lang: it
 locale: it_IT
-description: "La guida completa sull'acquisizione documenti con AI: architettura, casi d'uso, privacy e integrazione con CRM e ERP. AI locale, zero cloud."
+description: "Guida all’acquisizione documentale con AI: architettura, casi d’uso, privacy e integrazioni CRM ed ERP. Archivio dedicato e lettura europea richiesta per la produzione."
 ---
 
 <!-- Hero Section -->
@@ -20,7 +20,7 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
       <span class="gradient-text">per Sistemi Enterprise</span>
     </h1>
     <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-      Acquisisci, interpreta e instrada automaticamente i documenti aziendali verso CRM, ERP e workflow interni, usando AI locale. Niente cloud. Nessuna esposizione dei dati. Controllo totale.
+      Acquisisci, leggi e indirizza i documenti aziendali verso CRM, ERP e flussi interni con l’AI. Conserva gli originali in un archivio dedicato e verifica il perimetro del motore di lettura sui server europei previsti per la produzione.
     </p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="#architecture" class="inline-flex items-center gap-2 px-8 py-3 bg-brand-surface border border-brand-teal/30 text-brand-tealLight font-bold rounded-full hover:border-brand-teal/60 transition-all">
@@ -200,7 +200,7 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
                            ↓
 ┌──────────────────────────────────────────────────────────────┐
 │                AI UNDERSTANDING LAYER                         │
-│  Vision-Language Model: Proprietary VLM (local Ollama)           │
+│  Vision-Language Model: Configured AI reading service           │
 │  Document classification │ Entity extraction │ JSON output    │
 │  Confidence scoring per field                                 │
 └──────────────────────────┬───────────────────────────────────┘
@@ -236,15 +236,15 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
           I file che non possono essere analizzati — PDF protetti da password, archivi corrotti, formati binari non supportati — vengono spostati in una coda di quarantena e viene inviata una notifica al team operativo. Il sistema non fallisce mai silenziosamente.
         </p>
 
-        <h3 class="text-xl font-bold font-display text-white">Livello 2: Comprensione AI con il VLM Proprietario</h3>
+        <h3 class="text-xl font-bold font-display text-white">Livello 2: Comprensione con il modello di visione AI</h3>
         <p>
-          Il livello di comprensione AI è il nucleo intellettuale del sistema. DataUnchain utilizza il nostro VLM proprietario, un modello vision-language all'avanguardia che elabora le immagini dei documenti direttamente, senza eseguire prima l'OCR. Il modello gira localmente tramite Ollama — non comunica mai con server esterni. L'inferenza avviene sulla stessa macchina che ha ricevuto il documento.
+          Il livello di comprensione AI interpreta le immagini delle pagine: legge il testo nel suo contesto, individua le tabelle e associa i campi allo schema. DataUnchain prepara le pagine e il worker le invia al servizio modello configurato. Per la produzione, la destinazione deve avere un perimetro europeo verificato. L’installazione conserva originali, risultati e informazioni sul tentativo, così da confrontare l’estrazione con il documento ricevuto. Per una tabella a più pagine, il documento resta l’unità di lavoro: il worker conserva l’ordine dei fogli, il risultato riporta la pagina di origine e il revisore può individuare una riga dubbia senza dover ripetere l’intera estrazione.
         </p>
         <p>
           Il modello riceve un prompt accuratamente costruito insieme all'immagine del documento. Il prompt istruisce il modello a identificare il tipo di documento (fattura, contratto, DDT, referto medico, busta paga, ecc.), estrarre tutti i campi rilevanti con i rispettivi valori ed esprimere punteggi di confidenza per ogni estrazione. L'output è un oggetto JSON strutturato che i livelli a valle possono elaborare programmaticamente.
         </p>
         <p>
-          La capacità visiva del nostro VLM proprietario gli consente di gestire documenti che sconfesserebbero un approccio puramente testuale: tabelle le cui colonne sono definite dall'allineamento visivo anziché da delimitatori, annotazioni manoscritte nei margini, intestazioni bilingui, timbri e filigrane che si sovrappongono al testo, e pagine con orientamento misto dove alcune sezioni sono disposte verticalmente.
+          La capacità visiva del modello configurato gli consente di gestire documenti che sconfesserebbero un approccio puramente testuale: tabelle le cui colonne sono definite dall'allineamento visivo anziché da delimitatori, annotazioni manoscritte nei margini, intestazioni bilingui, timbri e filigrane che si sovrappongono al testo, e pagine con orientamento misto dove alcune sezioni sono disposte verticalmente.
         </p>
 
         <h3 class="text-xl font-bold font-display text-white">Livello 3: Validazione</h3>
@@ -316,12 +316,12 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
               <td class="py-3">Alto — costo per chiamata ricorrente</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-6 font-medium text-brand-tealLight">AI Locale (DataUnchain)</td>
-              <td class="py-3 pr-6 text-brand-tealLight">Eccellente — VLM proprietario</td>
+              <td class="py-3 pr-6 font-medium text-brand-tealLight">DataUnchain · Lettura AI e archivio dedicato</td>
+              <td class="py-3 pr-6 text-brand-tealLight">Comprensione visiva con il modello configurato</td>
               <td class="py-3 pr-6 text-brand-tealLight">JSON validato con punteggi di confidenza</td>
               <td class="py-3 pr-6 text-brand-tealLight">Buono — generalizza tra layout</td>
               <td class="py-3 pr-6 text-brand-tealLight">Multilivello: matematica + formato + confidenza</td>
-              <td class="py-3 text-brand-tealLight">Hardware una tantum + supporto annuale</td>
+              <td class="py-3 text-brand-tealLight">Configurazione, licenza e consumo AI</td>
             </tr>
           </tbody>
         </table>
@@ -347,12 +347,12 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
           Quando arriva un documento con un layout inatteso — un fornitore che ha cambiato il proprio software di fatturazione, un documento scansionato leggermente ruotato, un PDF con immagini incorporate anziché testo nativo — la fase di estrazione fallisce. Il bot RPA o va in errore (esito positivo — almeno è visibile) oppure estrae silenziosamente i valori sbagliati (catastrofico — i dati errati entrano nell'ERP senza alcun alert).
         </p>
 
-        <h3 class="text-xl font-bold font-display text-white">Perché l'AI Cloud Crea Problemi di Privacy e Conformità</h3>
+        <h3 class="text-xl font-bold font-display text-white">Privacy e conformità nella lettura AI</h3>
         <p>
-          Servizi come GPT-4V, Google Document AI e AWS Textract risolvono bene il problema della comprensione. Sono genuinamente capaci di leggere e interpretare documenti complessi. Il problema è cosa succede al documento dopo averlo inviato. Questi servizi elaborano i dati sulla propria infrastruttura. Per i documenti aziendali di routine, questo può essere accettabile. Per documenti contenenti dati personali — buste paga, contratti HR, cartelle cliniche, accordi legali — inviare il documento a un servizio cloud di terze parti solleva immediati interrogativi di conformità GDPR.
+          Un modello di visione o un servizio OCR può leggere documenti su un’infrastruttura esterna all’applicazione. Prima di scegliere uno strumento, verifica dove riceve ed elabora i dati, che cosa trattiene e chi può accedervi. La valutazione è particolarmente importante quando i documenti contengono stipendi, contratti HR, cartelle cliniche o accordi riservati.
         </p>
         <p>
-          Il rapporto titolare-responsabile deve essere documentato in un Data Processing Agreement (DPA). I sub-responsabili devono essere elencati e convalidati. I trasferimenti di dati al di fuori dell'UE richiedono garanzie aggiuntive ai sensi del Capitolo V del GDPR. Qualsiasi violazione dei dati presso il provider cloud deve essere notificata. Per le aziende in settori regolamentati — sanità, finanza, legale, pubblica amministrazione — questi requisiti rendono spesso l'elaborazione cloud di AI su documenti sensibili legalmente insostenibile o operativamente impraticabile. L'elaborazione AI locale elimina completamente questa categoria di rischio.
+          Quando un fornitore tratta dati personali per conto dell’organizzazione, l’accordo di trattamento deve riflettere ruoli, finalità, accessi e sub-responsabili. Si valuta anche dove avviene l’elaborazione, l’eventuale trasferimento internazionale e come gestire gli incidenti. Con DataUnchain, per la produzione il deployment di lettura deve avere un perimetro europeo verificato. I canali di ingresso e le destinazioni dei risultati si valutano separatamente. Una foto inviata da un’app di messaggistica, per esempio, passa prima da quel servizio e poi raggiunge l’installazione. Anche un connettore ERP può inviare dati fuori dal perimetro applicativo. Documentare ciascun passaggio aiuta a stabilire quali autorizzazioni e accordi sono necessari.
         </p>
       </div>
     </section>
@@ -407,8 +407,8 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
           </div>
           <div class="text-gray-300 leading-relaxed space-y-3">
             <p>I provider sanitari e i servizi di medicina del lavoro gestiscono grandi volumi di documentazione medica: referti specialistici, risultati di laboratorio, referti diagnostici per immagini, prescrizioni e lettere di dimissione. Ogni documento contiene dati clinici strutturati che devono essere registrati nel sistema di gestione del paziente.</p>
-            <p>I requisiti di privacy in ambito sanitario sono tra i più stringenti in qualsiasi settore. I dati sanitari (dati di categoria particolare ai sensi dell'art. 9 del GDPR) non possono essere elaborati da servizi cloud senza un'esplicita base giuridica e un'ampia documentazione. L'elaborazione AI locale non è solo una comodità in sanità — è spesso l'unico approccio architetturalmente conforme. DataUnchain può operare in una rete clinica completamente air-gapped senza connettività internet, elaborando documenti sensibili del paziente interamente all'interno del perimetro dell'organizzazione.</p>
-            <p><strong class="text-brand-tealLight">Nota di conformità:</strong> Il deployment on-premise soddisfa NIS2, ISO 27001 e i requisiti nazionali di protezione dei dati specifici per il settore sanitario, senza richiedere DPA cloud o notifiche ai sub-responsabili.</p>
+            <p>In ambito sanitario, cartelle cliniche e referti possono includere dati di categoria particolare ai sensi del GDPR. Prima di usare un servizio di lettura bisogna verificare la base del trattamento, le autorizzazioni e il perimetro operativo previsto dalla struttura. DataUnchain conserva originali e revisioni nell’installazione e richiede un deployment europeo verificato per la produzione.</p>
+            <p><strong class="text-brand-tealLight">Nota di conformità:</strong> Il profilo europeo di inferenza è una parte della valutazione. Vanno esaminati anche accordi con i fornitori, accessi, condizioni dei canali esterni e misure pertinenti allo specifico contesto sanitario.</p>
           </div>
         </div>
 
@@ -442,10 +442,10 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
     <!-- PRIVACY -->
     <section id="privacy" class="mb-20 reveal">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Privacy · GDPR · Architettura</span>
-      <h2 class="text-3xl lg:text-4xl font-black font-display mt-4 mb-6">AI Privacy-First: Perché l'Elaborazione Locale è Fondamentale</h2>
+      <h2 class="text-3xl lg:text-4xl font-black font-display mt-4 mb-6">Come proteggere documenti e risultati lungo il flusso</h2>
 
       <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
-        <h3 class="text-xl font-bold font-display text-white">Perché le Aziende Attente al GDPR Non Possono Inviare Documenti al Cloud</h3>
+        <h3 class="text-xl font-bold font-display text-white">Cosa verificare prima di inviare documenti a un servizio AI</h3>
         <p>
           Il Regolamento Generale sulla Protezione dei Dati stabilisce obblighi specifici ogni volta che i dati personali vengono trasferiti a un responsabile del trattamento (art. 28) o verso un paese terzo (Capo V). La maggior parte dei servizi di elaborazione documenti AI è gestita da aziende con sede negli USA. Inviare la busta paga, il referto medico o il contratto di lavoro di un cittadino europeo a un'API AI con sede negli USA costituisce un trasferimento di dati personali che richiede garanzie legali — Clausole Contrattuali Standard (SCC), Norme Vincolanti d'Impresa (BCR) o una decisione di adeguatezza.
         </p>
@@ -453,38 +453,38 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
           Anche con le SCC in vigore, molti Data Protection Officer (DPO) si sentono a disagio di fronte alla realtà pratica: il documento viene elaborato su server al di fuori del controllo dell'organizzazione, da un servizio i cui sub-responsabili possono cambiare, in una giurisdizione dove l'accesso governativo ai dati può avvenire senza notifica. Per le organizzazioni in ambito sanitario, legale, finanziario o della pubblica amministrazione, questo è spesso categoricamente inaccettabile.
         </p>
 
-        <h3 class="text-xl font-bold font-display text-white">Architettura di un Sistema Zero-Egress</h3>
+        <h3 class="text-xl font-bold font-display text-white">Archivio dedicato e motore di lettura separato</h3>
         <p>
-          DataUnchain è progettato come sistema zero-egress per architettura, non per policy. Nessun pixel di documento, nessun testo estratto, nessun artefatto di elaborazione intermedia lascia mai la macchina (o la rete locale) su cui gira il sistema. Il modello AI (il nostro VLM proprietario tramite Ollama) gira come processo locale. Le chiamate API vengono effettuate solo all'indirizzo loopback del server Ollama locale. Gli adapter di integrazione inviano dati strutturati (valori dei campi, non immagini dei documenti) ai sistemi di output configurati — e anche questi possono essere limitati ai soli sistemi interni.
+          DataUnchain conserva gli originali, i risultati dell’estrazione e le correzioni nell’installazione. Per la lettura il worker invia al modello le immagini preparate, le istruzioni e lo schema dei campi. I risultati strutturati rientrano nell’applicazione per controlli e revisione. Gli adapter di integrazione gestiscono poi le destinazioni autorizzate, che possono essere interne all’organizzazione. Per la produzione, il deployment di inferenza va verificato su server europei. La configurazione dell’archivio può seguire le procedure aziendali per permessi, backup e ripristino. Le condizioni del motore di lettura vanno valutate a parte, inclusi i dati che invia un job, cosa viene mantenuto dal servizio e come sono gestiti gli esiti delle chiamate.
         </p>
         <p>
-          Il sistema può operare in una configurazione completamente air-gapped: nessuna connettività internet. In questa modalità, tutti gli aggiornamenti software vengono applicati tramite supporto fisico e tutti gli output vanno verso sistemi on-premise (ERP, database locale, condivisione di rete). Questa configurazione è adatta ad ambienti classificati, impianti industriali ad alta sicurezza e reti sanitarie operative dietro perimetri di rete rigorosi.
+          In una rete con accessi limitati, autorizza la connessione al servizio di lettura e verifica il percorso effettivo dal worker all’endpoint. L’archivio può restare su volumi dell’installazione. Ogni canale esterno, compresi quelli usati per inviare i documenti o ricevere l’export, richiede una decisione sulla connessione e sul trattamento consentiti.
         </p>
 
-        <h3 class="text-xl font-bold font-display text-white">Cosa Significa "LLM Locale" nella Pratica</h3>
+        <h3 class="text-xl font-bold font-display text-white">Come viene configurato il motore di lettura</h3>
         <p>
-          Far girare un modello linguistico localmente significa che i pesi del modello — i parametri della rete neurale addestrata — sono archiviati nella memoria GPU o CPU della macchina locale. Quando un documento viene elaborato, il modello viene invocato direttamente tramite l'API Ollama su localhost, produce la propria risposta e quella è la fine della fase di inferenza. Non viene effettuata alcuna chiamata di rete. Non viene inviata alcuna telemetria. Il modello non ha alcun meccanismo per esfiltrare dati perché non è connesso a nulla al di fuori della macchina host.
+          Il worker richiama il modello attraverso il gateway. Il profilo indica endpoint, deployment, parametri, limiti e finalità. Il job conserva la configurazione usata insieme allo schema e alle pagine preparate. In questo modo è possibile ricostruire una lettura, confrontare risultati e attribuire il consumo al singolo tentativo quando i dati sono disponibili.
         </p>
         <p>
-          Il nostro VLM proprietario utilizza pesi verificabili tramite hash. Lo stack di inferenza (Ollama) è open-source e verificabile. Le organizzazioni con requisiti di sicurezza possono condurre la propria revisione del codice dell'intero stack che tratta i loro documenti.
+          Prima di elaborare documenti reali, chi configura l’installazione verifica il deployment europeo e le condizioni del fornitore. I benchmark possono usare configurazioni separate autorizzate per campioni di prova. Il registro del job aiuta a documentare ciò che è stato effettivamente richiesto al servizio. Per un controllo end-to-end, registra l’origine del documento e la destinazione dei dati approvati. Mantieni distinti il risultato grezzo, la bozza corretta e la revisione approvata, così da poter risalire al dato originale se un valore viene contestato dopo l’export.
         </p>
       </div>
 
       <div class="bg-brand-teal/10 border border-brand-teal/20 rounded-2xl p-6 my-8">
         <strong class="text-brand-tealLight">DATO CHIAVE:</strong>
-        <p class="text-gray-300 mt-2">L'elaborazione AI locale non è un compromesso tra capacità e privacy. I moderni modelli vision-language open-weights raggiungono una qualità di comprensione documentale paragonabile a GPT-4V su documenti aziendali strutturati — garantendo al contempo la piena sovranità sui dati. Il gap tra AI cloud e AI locale si è di fatto chiuso per i casi d'uso enterprise di elaborazione documentale.</p>
+        <p class="text-gray-300 mt-2">L’accuratezza del modello e il perimetro di trattamento sono due requisiti. Confronta i modelli su pagine rappresentative, includi i casi difficili e misura gli errori non segnalati, oltre al carico di revisione. Scegli poi una configurazione autorizzata per i documenti reali, con deployment europeo verificato.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
         <div class="bg-brand-surface rounded-2xl p-5 border border-white/5 text-center">
           <div class="text-3xl mb-3">🔒</div>
           <div class="font-bold text-white mb-2">GDPR Articolo 28</div>
-          <p class="text-gray-400 text-sm">Nessun rapporto con un responsabile del trattamento — niente DPA, nessun elenco di sub-responsabili, nessuna documentazione di trasferimento transfrontaliero.</p>
+          <p class="text-gray-400 text-sm">Identifica i responsabili, le condizioni di trattamento, gli eventuali sub-responsabili e le misure di protezione applicabili.</p>
         </div>
         <div class="bg-brand-surface rounded-2xl p-5 border border-white/5 text-center">
           <div class="text-3xl mb-3">🏠</div>
-          <div class="font-bold text-white mb-2">Solo On-Premise</div>
-          <p class="text-gray-400 text-sm">I pixel dei documenti e i dati estratti non lasciano mai il perimetro della rete aziendale. Compatibile con configurazioni air-gap.</p>
+          <div class="font-bold text-white mb-2">Archivio dedicato</div>
+          <p class="text-gray-400 text-sm">Conserva originali e revisioni nell’installazione. La lettura delle pagine usa il servizio AI autorizzato.</p>
         </div>
         <div class="bg-brand-surface rounded-2xl p-5 border border-white/5 text-center">
           <div class="text-3xl mb-3">📋</div>
@@ -579,13 +579,13 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
         <div class="bg-brand-surface rounded-2xl p-6 border border-brand-teal/10">
           <div class="flex items-center gap-4 mb-4">
             <div class="w-10 h-10 rounded-full bg-brand-teal/20 border border-brand-teal/30 flex items-center justify-center text-brand-tealLight font-black">1</div>
-            <h3 class="text-lg font-bold font-display text-white">Selezione dell'Hardware</h3>
+            <h3 class="text-lg font-bold font-display text-white">Scelta dell’installazione</h3>
           </div>
           <div class="text-gray-300 text-sm leading-relaxed space-y-2">
-            <p>I requisiti hardware scalano con il volume documentale. DataUnchain è disponibile in tre livelli:</p>
+            <p>Dimensiona l’installazione per i volumi, lo spazio dell’archivio e la revisione. Le fasce si riferiscono alla configurazione applicativa. I costi della lettura AI vanno stimati in base al profilo e al consumo previsto. Per una stima operativa, dividi i documenti per formato e numero di pagine, poi misura anche i casi che richiedono correzioni o riletture. Questo permette di confrontare volumi simili con la configurazione che userai, includendo il carico dell’operatore oltre al tempo del modello. Se il documento fa parte di un lotto, verifica anche il tempo trascorso in coda e l’effetto delle riletture sui volumi di picco.</p>
             <div class="overflow-x-auto mt-4">
               <table class="w-full text-xs text-left">
-                <thead><tr class="border-b border-white/10 text-gray-400"><th class="pb-2 pr-6">Livello</th><th class="pb-2 pr-6">Costo Hardware</th><th class="pb-2 pr-6">Supporto Annuale</th><th class="pb-2 pr-6">Volume</th><th class="pb-2">Ideale per</th></tr></thead>
+                <thead><tr class="border-b border-white/10 text-gray-400"><th class="pb-2 pr-6">Livello</th><th class="pb-2 pr-6">Costo di installazione</th><th class="pb-2 pr-6">Supporto Annuale</th><th class="pb-2 pr-6">Volume</th><th class="pb-2">Ideale per</th></tr></thead>
                 <tbody class="text-gray-300">
                   <tr class="border-b border-white/5"><td class="py-2 pr-6 text-brand-tealLight font-medium">Mini</td><td class="py-2 pr-6">€3.000–4.000</td><td class="py-2 pr-6">€900–1.500/anno</td><td class="py-2 pr-6">Fino a 2.000 doc/mese</td><td class="py-2">PMI, progetti pilota</td></tr>
                   <tr class="border-b border-white/5"><td class="py-2 pr-6 text-brand-tealLight font-medium">Pro</td><td class="py-2 pr-6">€6.000–9.000</td><td class="py-2 pr-6">€2.000–3.500/anno</td><td class="py-2 pr-6">Fino a 10.000 doc/mese</td><td class="py-2">Aziende mid-market</td></tr>
@@ -663,7 +663,7 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
             <span class="text-brand-tealLight text-xl font-light">+</span>
           </summary>
           <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-            <p>Il nostro VLM proprietario è un modello multilingue addestrato su dati in decine di lingue, tra cui italiano, inglese, francese, tedesco, spagnolo e altre. Gestisce nativamente i documenti in lingua italiana, aspetto fondamentale per il nostro mercato principale. I documenti in lingue diverse — una fattura fornitore tedesca in tedesco ricevuta da un'azienda italiana — vengono gestiti correttamente: il modello legge il testo tedesco, comprende la struttura del documento e produce dati strutturati indipendentemente dalla lingua di origine. Il rilevamento della lingua è automatico; non è richiesta alcuna configurazione per lingua.</p>
+            <p>La lettura può usare un modello di visione multilingue. In fase di configurazione si verificano italiano, inglese, francese, tedesco, spagnolo e le altre lingue necessarie ai propri documenti. Gestisce nativamente i documenti in lingua italiana, aspetto fondamentale per il nostro mercato principale. I documenti in lingue diverse — una fattura fornitore tedesca in tedesco ricevuta da un'azienda italiana — vengono gestiti correttamente: il modello legge il testo tedesco, comprende la struttura del documento e produce dati strutturati indipendentemente dalla lingua di origine. Il rilevamento della lingua è automatico; non è richiesta alcuna configurazione per lingua.</p>
           </div>
         </details>
 
@@ -693,7 +693,7 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
             <span class="text-brand-tealLight text-xl font-light">+</span>
           </summary>
           <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-            <p>DataUnchain è conforme al GDPR per architettura. Poiché tutta l'elaborazione avviene on-premise senza trasferimenti di dati verso l'esterno, il sistema non richiede un Data Processing Agreement con un provider cloud, non comporta trasferimenti transfrontalieri di dati e non crea un rapporto con un sub-responsabile del trattamento. L'organizzazione mantiene la piena titolarità del trattamento. Il registro di audit integrato soddisfa i requisiti di tenuta dei registri dell'art. 30 del GDPR. Le politiche di conservazione dei dati possono essere configurate per eliminare automaticamente le immagini dei documenti elaborati dopo un periodo configurabile, a supporto dei principi di minimizzazione dei dati. Per i dati sanitari e altri dati di categoria particolare (art. 9 GDPR), l'elaborazione on-premise è tipicamente l'unico approccio architetturalmente difendibile.</p>
+            <p>Per la produzione, DataUnchain richiede un deployment di lettura verificato su server europei. La conformità al GDPR dipende anche da finalità e base giuridica, condizioni del fornitore, ruoli e accordi di trattamento, accessi, conservazione ed eventuali canali esterni. L’archivio dedicato e l’audit aiutano a ricostruire il flusso. Per i dati di categoria particolare, verifica prima che il trattamento delle pagine sia ammesso nel deployment scelto.</p>
           </div>
         </details>
 
@@ -703,7 +703,7 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
             <span class="text-brand-tealLight text-xl font-light">+</span>
           </summary>
           <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-            <p>Il tempo di elaborazione end-to-end — dalla ricezione del documento alla comparsa dei dati nel sistema di output — è tipicamente da 15 a 45 secondi per pagina sul livello hardware Mini, e da 5 a 15 secondi per pagina sui livelli Pro ed Enterprise (dotati di GPU più potenti). Una fattura standard a pagina singola viene elaborata in meno di 30 secondi nella maggior parte delle configurazioni. I documenti multipagina vengono elaborati pagina per pagina e i risultati unificati; un contratto di cinque pagine richiede da 2 a 3 minuti. L'elaborazione è asincrona — i documenti vengono accodati ed elaborati in parallelo fino al limite di concorrenza dell'hardware. Nei periodi di picco, la profondità della coda aumenta ma nessun documento viene eliminato.</p>
+            <p>Misura il tempo dal caricamento all’uscita approvata. Preparazione delle immagini, numero di pagine, qualità delle scansioni, coda, modello e connessione incidono sulla prima lettura. Se alcuni dati devono essere confermati, includi anche la rilettura e il tempo dell’operatore. La coda asincrona conserva i job e ne mostra lo stato durante i picchi. Usa documenti rappresentativi per stimare latenza, volumi e costo effettivo.</p>
           </div>
         </details>
 
@@ -724,7 +724,7 @@ description: "La guida completa sull'acquisizione documenti con AI: architettura
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Pronto ad automatizzare i workflow documentali?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain elabora i documenti localmente. Niente cloud, nessuna esposizione dei dati, nessun abbonamento.</p>
+        <p class="text-gray-400 mb-6">DataUnchain conserva originali e revisioni nell’installazione. Per la lettura dei documenti reali serve un modello su server europei con un perimetro verificato.</p>
         <a href="https://forms.gle/W8se678dXtV8fEdk7" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Richiedi una Demo →</a>
       </div>
     </div>

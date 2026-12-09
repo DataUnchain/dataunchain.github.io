@@ -178,7 +178,7 @@ description: "Technical comparison between Vision Language Models and traditiona
 
                 <div class="p-5 text-gray-400">Cost per page</div>
                 <div class="p-5 text-center text-red-400">€0.01-0.10 (cloud) + templates</div>
-                <div class="p-5 text-center text-green-400">€0 — flat license, no per-page cost</div>
+                <div class="p-5 text-center text-green-400">Licence and AI reading usage</div>
             </div>
         </div>
     </div>
@@ -192,7 +192,7 @@ description: "Technical comparison between Vision Language Models and traditiona
                 <span class="text-xl">📊</span> Certified Benchmark
             </div>
             <h2 class="text-4xl font-black font-display mb-6">Real Numbers, Real Documents</h2>
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Our proprietary VLM tested on 219 authentic Italian business documents — invoices, delivery notes, credit notes, receipts, payslips, contracts.</p>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">The historical local-engine benchmark covered 219 Italian business documents — invoices, delivery notes, credit notes, receipts, payslips, contracts.</p>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
             <div class="bg-brand-surface rounded-2xl p-6 border border-white/5 text-center">
@@ -209,7 +209,7 @@ description: "Technical comparison between Vision Language Models and traditiona
             </div>
             <div class="bg-brand-surface rounded-2xl p-6 border border-white/5 text-center">
                 <div class="text-brand-tealLight font-black text-4xl font-display mb-2">~30s</div>
-                <div class="text-gray-500 text-sm">Per document (GPU)</div>
+                <div class="text-gray-500 text-sm">Per document in the historical GPU test</div>
             </div>
         </div>
         <div class="grid md:grid-cols-2 gap-8">
@@ -281,9 +281,9 @@ description: "Technical comparison between Vision Language Models and traditiona
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-10">
             <p class="text-xs font-bold uppercase tracking-widest text-brand-tealLight mb-3">From vision to integration</p>
-            <h2 class="text-3xl font-black font-display">This is how DataUnchain sees — and extracts from — your documents.<br><span class="gradient-text">Fully on-premise. Fully automatic.</span></h2>
+            <h2 class="text-3xl font-black font-display">This is how DataUnchain sees — and extracts from — your documents.<br><span class="gradient-text">AI document reading and review of extracted data.</span></h2>
         </div>
-        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: document in, on-premise AI, structured data into ERP"></object>
+        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: document in, AI reading on European servers, structured data into ERP"></object>
     </div>
 </section>
 
@@ -307,8 +307,8 @@ description: "Technical comparison between Vision Language Models and traditiona
             <div class="bg-brand-surface rounded-3xl p-8 border border-white/5 grid md:grid-cols-[auto_1fr] gap-6 items-center">
                 <div class="w-14 h-14 rounded-2xl bg-brand-emerald/20 flex items-center justify-center text-2xl">👁️</div>
                 <div>
-                    <h3 class="font-bold mb-1">2. Our proprietary VLM analyzes it</h3>
-                    <p class="text-gray-400 text-sm">Our proprietary Vision AI model "sees" the document, understands layout and content, extracts all required fields into structured JSON. Runs 100% locally via Ollama — no data goes to the cloud.</p>
+                    <h3 class="font-bold mb-1">2. The AI vision model reads the document</h3>
+                    <p class="text-gray-400 text-sm">The vision model reads the document, interprets its tables and layout, and returns the fields in structured JSON. DataUnchain prepares the pages and sends them to the authorised reading profile. Production requires verified European servers, while originals remain in the installation’s archive.</p>
                 </div>
             </div>
             <div class="bg-brand-surface rounded-3xl p-8 border border-white/5 grid md:grid-cols-[auto_1fr] gap-6 items-center">
@@ -328,7 +328,7 @@ description: "Technical comparison between Vision Language Models and traditiona
         </div>
         <div class="mt-12 bg-brand-teal/5 border border-brand-teal/20 rounded-3xl p-8 text-center">
             <p class="text-brand-tealLight font-bold text-lg mb-2">All local. All automatic.</p>
-            <p class="text-gray-400">No data leaves your network. No cloud APIs. No per-page costs. No templates to maintain. The VLM is the difference between software that recognizes characters and one that understands documents.</p>
+            <p class="text-gray-400">A vision model interprets layout and relationships between fields. Operators can check the results against the original without maintaining a geometric template for every page. For production, check the European deployment, the processing terms and the costs of document reading.</p>
         </div>
     </div>
 </section>
@@ -351,7 +351,7 @@ description: "Technical comparison between Vision Language Models and traditiona
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Per single page, raw OCR is faster (~1-2 seconds vs ~30 seconds for VLM on GPU). But OCR then requires template matching, validation, and often manual error correction. Total end-to-end time — from document arrival to correct data in ERP — is comparable or less with VLM, because there's no manual correction needed.
+                    Raw OCR can transcribe a single page quickly. Field matching, validation and error correction also take time. Measure a vision model over the whole workflow, from the document arriving to approved data. Page count, the service call and the review workload all affect turnaround.
                 </div>
             </details>
             <details class="group bg-brand-dark border border-white/5 rounded-[2rem] p-6 hover:shadow-md transition-all cursor-pointer">
@@ -362,7 +362,7 @@ description: "Technical comparison between Vision Language Models and traditiona
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    For maximum speed (~30 seconds/document), yes — an NVIDIA GPU with at least 16GB VRAM. But DataUnchain also works in CPU mode: slower (~3-5 minutes/document) but perfectly functional for low volumes. With DataUnchain bundles, hardware is included and pre-configured.
+                    The vision model runs on the AI service’s servers. The application host prepares pages, stores the archive and presents data for review. During setup, check authorised connectivity, expected page volumes and processing times for the selected model.
                 </div>
             </details>
             <details class="group bg-brand-dark border border-white/5 rounded-[2rem] p-6 hover:shadow-md transition-all cursor-pointer">
@@ -384,7 +384,7 @@ description: "Technical comparison between Vision Language Models and traditiona
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Cloud OCR services (AWS Textract, Azure Form Recognizer) charge per page: €0.01-€0.10/page. For an SME with 5,000 pages/month = €600-€6,000/year in processing alone, plus template costs. DataUnchain has a flat annual license (from €1,200) with no per-page charges. At 5,000 pages/month, breakeven is month 2-3. After that, it's pure savings — forever.
+                    Some OCR services charge per page. Compare them with DataUnchain by considering licensing, reading-engine usage, any rereading and the work of correcting extracted data. At 5,000 pages per month, use the actual production profile, document count and observed review time. The estimate changes with scan quality and table complexity.
                 </div>
             </details>
         </div>
@@ -398,7 +398,7 @@ description: "Technical comparison between Vision Language Models and traditiona
             Ready to Move Beyond OCR?
         </h2>
         <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
-            Discover what our proprietary VLM can do with your documents. Request a demo or join the Early Adopter program to try it free for 6 months.
+            See how DataUnchain reads documents and lets operators review the extracted fields. Request a demo or join the Early Adopter program to try it free for 6 months.
         </p>
         <div class="flex gap-4 justify-center flex-wrap">
             <a href="https://forms.gle/tYPTaRX1UdsLwaGM6" target="_blank" rel="noopener"

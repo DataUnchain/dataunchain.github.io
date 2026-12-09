@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Il Futuro del Document AI: Pipeline Documentali Autonome e Mercato Italiano</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Il Document AI non è ancora maturo. Stiamo ancora all'inizio di una trasformazione che cambierà radicalmente come le aziende gestiscono l'informazione documentale. Ecco dove stiamo andando.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Il Document AI non è ancora maturo. Stiamo ancora all'inizio di una trasformazione che cambierà radicalmente come le aziende gestiscono l'informazione documentale. Ecco dove stiamo andando. Tra le architetture possibili, DataUnchain ha scelto di separare l’archivio dall’inferenza. Per leggere documenti reali, l’installazione richiede un servizio AI verificato su server europei.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

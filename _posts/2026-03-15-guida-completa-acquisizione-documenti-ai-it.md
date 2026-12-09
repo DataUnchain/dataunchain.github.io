@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Guida Completa all'Acquisizione Documenti con AI: Architettura, Strumenti e Workflow</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Ogni giorno le aziende italiane ricevono migliaia di fatture, DDT, ordini d'acquisto e contratti. La maggior parte di questi documenti viene ancora elaborata manualmente. Questa guida spiega come costruire un sistema di acquisizione documenti con AI che funziona davvero in produzione.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Ogni giorno le aziende italiane ricevono migliaia di fatture, DDT, ordini d'acquisto e contratti. La maggior parte di questi documenti viene ancora elaborata manualmente. Questa guida spiega come costruire un sistema di acquisizione documenti con AI che funziona davvero in produzione. Gli esempi su GPU fanno riferimento alla configurazione locale storica. Oggi DataUnchain conserva originali e revisioni nell’installazione e per la produzione richiede un deployment europeo verificato del motore di lettura.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

@@ -13,7 +13,7 @@ description: "Step-by-step guide to automatically importing business documents i
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Guide · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">How to Automatically Import Documents into CRM Systems with AI</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">Your CRM is only as useful as the data it contains. Contracts, invoices, and proposals that live in email attachments and shared drives represent a massive gap in your CRM data quality — and a significant amount of manual re-entry work for your team. This guide shows you how to close that gap with AI document processing.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">Your CRM is only as useful as the data it contains. Contracts, invoices, and proposals that live in email attachments and shared drives represent a massive gap in your CRM data quality — and a significant amount of manual re-entry work for your team. This guide shows you how to close that gap with AI document processing. In the current DataUnchain configuration, the CRM connection and document reading service have separate destinations. Production reading requires a verified deployment on European servers.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -390,14 +390,14 @@ DOCUMENT-TO-CRM INTEGRATION ARCHITECTURE
       <p>AI document understanding handles unusual structures better than any rules-based approach, but accuracy varies by document complexity. For highly unusual or bespoke contract structures, DataUnchain's extraction prompts can be customized with specific instructions. Alternatively, such documents can be configured to always route to the human review queue, where the pre-filled extraction speeds up review even if it is not fully automatic.</p>
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">Is the data secure during processing?</h3>
-      <p>DataUnchain processes all documents locally on your infrastructure using our proprietary VLM running via Ollama. No document content, extracted fields, or CRM credentials ever leave your network. The CRM adapter makes outbound API calls to Salesforce or HubSpot using your credentials — these are standard CRM API calls, no different from what a sales rep's browser makes when they update a record. The AI processing itself is entirely on-premise.</p>
+      <p>DataUnchain keeps originals and revisions in the installation. The worker sends prepared pages to the configured AI reading service, which must have a verified European deployment for production. Separately, a CRM adapter makes authorised calls to Salesforce or HubSpot with the configured integration credentials and the fields needed by that system. Review the processing terms and access for both connections before sending live documents.</p>
 
     </div>
 
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

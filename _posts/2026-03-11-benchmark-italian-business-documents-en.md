@@ -5,7 +5,7 @@ lang: en
 categories: blog
 date: 2026-03-11
 author: Antonio Trento
-description: "A scientific benchmark of DataUnchain on 219 real Italian business documents — invoices, payslips, contracts, delivery notes — with verified ground truth. 95.5% accuracy. $0.002 per document. Zero cloud."
+description: "A scientific benchmark of DataUnchain on 219 real Italian business documents — invoices, payslips, contracts, delivery notes — with verified ground truth. 95.5% accuracy. $0.002 per document in the historical local-engine configuration."
 ---
 
 <article class="pt-36 pb-20 px-6">
@@ -15,7 +15,7 @@ description: "A scientific benchmark of DataUnchain on 219 real Italian business
     <div class="mb-10">
         <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Benchmark &middot; March 11, 2026</span>
         <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6 leading-tight">We Ran 219 Italian Business Documents Through an Offline AI. Here Are the Numbers.</h1>
-        <p class="text-gray-400 text-lg leading-relaxed">Invoices, payslips, contracts, delivery notes &mdash; 219 documents with verified ground truth, processed by DataUnchain VLM 7B running locally on a $0.24/hr GPU. No cloud. No subscriptions. Not a single byte of data leaving the machine.</p>
+        <p class="text-gray-400 text-lg leading-relaxed">Invoices, payslips, contracts, delivery notes &mdash; 219 documents with verified ground truth, processed by DataUnchain VLM 7B running locally on a $0.24/hr GPU. These results apply to the historical local-engine configuration. Production use of the current application requires a verified AI reading deployment on European servers.</p>
     </div>
 
     <!-- Hero Score -->
@@ -98,7 +98,7 @@ description: "A scientific benchmark of DataUnchain on 219 real Italian business
 
         <p>70% of the corpus &mdash; approximately 153 documents &mdash; was subjected to a controlled degradation pipeline to simulate real-world office scanning. This is not a simple JPEG save. We applied a multi-step transformation sequence: Gaussian noise at varying intensity levels, random rotations in the &plusmn;3&deg; range, JPEG compression at quality levels between 60 and 85 (the typical output range of office network scanners), overlaid stamps and watermarks in semi-transparent layers, brightness and contrast variations, and simulation of slight paper creases and perspective distortions from non-flat scanning surfaces.</p>
 
-        <p>These transformations reproduce what happens in the vast majority of real document workflows: a document is printed, signed, stamped with a company seal, scanned with an inexpensive office scanner, and the resulting file is compressed before being emailed or archived. The output is a JPEG-based PDF with visible degradation artifacts. This is the reality of document processing in Italian businesses, and any system that only works well on pristine digital PDFs is not ready for production.</p>
+        <p>These transformations reproduce what happens in the vast majority of real document workflows: a document is printed, signed, stamped with a company seal, scanned with an inexpensive office scanner, and the resulting file is compressed before being emailed or archived. The output is a JPEG-based PDF with visible degradation artifacts. This is the reality of document processing in Italian businesses, and any system that only works well on pristine digital PDFs is not ready for production use with live business documents.</p>
 
         <h3 class="text-xl font-bold text-white">Ground truth verified mathematically</h3>
 
@@ -383,7 +383,7 @@ description: "A scientific benchmark of DataUnchain on 219 real Italian business
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
         <h2 class="text-2xl font-black font-display text-white">What &ldquo;completely offline&rdquo; actually means</h2>
 
-        <p>The offline operation mode of DataUnchain is not a secondary feature &mdash; it is the primary architectural choice that differentiates it from every major commercial document extraction service. When we say the system runs completely offline, the implications are concrete and verifiable:</p>
+        <p>Offline processing was a design choice of the configuration tested in this historical benchmark. These are the implications of the local setup used for the test:</p>
 
         <p><strong class="text-white">No data leaves your infrastructure.</strong> PDFs are converted to images locally. Ollama runs locally. The extracted JSON is written locally. Not a single byte of your documents &mdash; not metadata, not page thumbnails, not text fragments &mdash; is transmitted to any external service. Not to Anthropic, not to OpenAI, not to Microsoft Azure, not to Google Cloud, not to any other AI provider.</p>
 

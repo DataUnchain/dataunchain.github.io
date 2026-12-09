@@ -20,7 +20,7 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
             <span class="gradient-text">Il tuo gestionale.</span>
         </h1>
         <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
-            DataUnchain si collega nativamente ai gestionali italiani piu diffusi — Fatture in Cloud, TeamSystem, Zucchetti, Mexal — e agli ERP internazionali come SAP e Odoo. Nessuna configurazione lato cliente. Nessun dato nel cloud. Tutto on-premise, tutto automatico.
+            DataUnchain si collega ai gestionali italiani più diffusi, come Fatture in Cloud, TeamSystem, Zucchetti e Mexal, e a ERP internazionali come SAP e Odoo. L’installazione prepara i dati per il connettore. In produzione, la lettura dei documenti richiede un servizio su server europei verificati.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://forms.gle/W8se678dXtV8fEdk7" target="_blank" rel="noopener"
@@ -40,9 +40,9 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-10">
             <p class="text-xs font-bold uppercase tracking-widest text-brand-tealLight mb-3">Un'unica pipeline</p>
-            <h2 class="text-3xl font-black font-display">Dal documento al tuo gestionale.<br><span class="gradient-text">Automatico. On-premise. Senza integratori.</span></h2>
+            <h2 class="text-3xl font-black font-display">Dal documento al tuo gestionale.<br><span class="gradient-text">Lettura AI, dati verificati, integrazione diretta.</span></h2>
         </div>
-        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: documento in entrata, AI on-premise, dati strutturati nel gestionale"></object>
+        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: documento in entrata, lettura AI su server europei, dati strutturati nel gestionale"></object>
     </div>
 </section>
 
@@ -84,7 +84,7 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
                 <div class="w-12 h-12 rounded-2xl bg-brand-emerald/20 flex items-center justify-center text-2xl mb-6">🧠</div>
                 <h3 class="text-xl font-bold mb-3 font-display">2. Estrazione AI</h3>
                 <p class="text-gray-500 text-sm">
-                    Il nostro VLM proprietario analizza visivamente ogni pagina del documento, proprio come farebbe un operatore umano. Non si tratta di OCR tradizionale: il modello "vede" il layout, le tabelle, i timbri, la scrittura a mano e le scansioni ruotate. L'output e un JSON strutturato conforme allo schema configurato — tipicamente con campi come numero fattura, data, partita IVA fornitore, righe articolo con quantita, prezzo unitario, aliquota IVA e totale. Lo schema e completamente personalizzabile tramite un file YAML: basta modificare i campi desiderati e il VLM adatta l'estrazione di conseguenza. Ogni estrazione genera anche un punteggio di confidenza per singolo campo, cosi il sistema sa esattamente dove concentrare l'eventuale revisione umana.
+                    Il modello di visione configurato legge le immagini delle pagine del documento, proprio come farebbe un operatore umano. Non si tratta di OCR tradizionale: il modello "vede" il layout, le tabelle, i timbri, la scrittura a mano e le scansioni ruotate. L'output e un JSON strutturato conforme allo schema configurato — tipicamente con campi come numero fattura, data, partita IVA fornitore, righe articolo con quantita, prezzo unitario, aliquota IVA e totale. Lo schema e completamente personalizzabile tramite un file YAML: basta modificare i campi desiderati e il VLM adatta l'estrazione di conseguenza. Ogni estrazione genera anche un punteggio di confidenza per singolo campo, cosi il sistema sa esattamente dove concentrare l'eventuale revisione umana.
                 </p>
             </div>
             <div class="card-glow bg-brand-dark rounded-3xl p-8">
@@ -529,7 +529,7 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
             </div>
             <h2 class="text-3xl lg:text-4xl font-black font-display mb-4">Perche DataUnchain per il tuo gestionale</h2>
             <p class="text-gray-500 max-w-2xl mx-auto">
-                Non siamo l'ennesimo SaaS cloud che richiede mesi di setup e consulenti esterni. DataUnchain e progettato per funzionare dal giorno uno, senza toccare l'infrastruttura del cliente.
+                DataUnchain si configura per il gestionale e il flusso di revisione già in uso in azienda. Le connessioni al gestionale e al motore di lettura si verificano separatamente.
             </p>
         </div>
 
@@ -544,17 +544,17 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
 
             <div class="card-glow bg-brand-dark rounded-3xl p-8">
                 <div class="w-12 h-12 rounded-2xl bg-brand-emerald/20 flex items-center justify-center text-2xl mb-6">🏠</div>
-                <h3 class="text-xl font-bold mb-3 font-display">100% On-Premise</h3>
+                <h3 class="text-xl font-bold mb-3 font-display">Archivio nell’installazione dedicata</h3>
                 <p class="text-gray-500 text-sm">
-                    Tutto gira sulla macchina del cliente — il VLM, il motore di validazione, gli adapter, il database PostgreSQL. Nessun dato esce dalla rete aziendale, mai. Questo non e solo una scelta architetturale: e un requisito fondamentale per le aziende italiane che trattano dati fiscali sensibili. Non c'e nessun server cloud da cui dipendiamo, nessuna subscription mensile che puo essere interrotta, nessun rischio di data breach su infrastruttura di terzi. Il cliente ha il pieno controllo dei propri dati, sempre.
+                    Originali, dati strutturati e revisioni sono conservati nell’installazione. Il worker invia al servizio AI le pagine preparate per la lettura e riceve i campi da verificare. Per la produzione serve un deployment su server europei con un perimetro verificato. Il connettore gestisce un passaggio distinto: usa i dati destinati al gestionale, con le credenziali e la connessione previste per quel sistema.
                 </p>
             </div>
 
             <div class="card-glow bg-brand-dark rounded-3xl p-8">
                 <div class="w-12 h-12 rounded-2xl bg-yellow-500/20 flex items-center justify-center text-2xl mb-6">🔒</div>
-                <h3 class="text-xl font-bold mb-3 font-display">Nessun dato nel cloud</h3>
+                <h3 class="text-xl font-bold mb-3 font-display">Condizioni di trattamento verificabili</h3>
                 <p class="text-gray-500 text-sm">
-                    A differenza dei concorrenti SaaS che elaborano i tuoi documenti sui loro server (spesso negli USA), DataUnchain processa tutto localmente. Le fatture, i contratti, i DDT, le anagrafiche fornitori — tutto resta dentro le mura digitali dell'azienda. Questo significa conformita GDPR nativa senza necessita di DPA complessi, nessun rischio legato al trasferimento dati extra-UE, e la certezza che un domani i tuoi dati non verranno usati per addestrare modelli AI di terze parti. La privacy non e un'opzione — e l'architettura stessa del prodotto.
+                    Per lavorare con fatture, contratti, DDT e anagrafiche, verifica quali dati vengono inviati al motore di lettura e con quali condizioni. Il GDPR richiede di valutare fornitori, finalità, accessi e conservazione. Il requisito europeo riguarda l’inferenza su documenti reali. Gli eventuali canali di acquisizione e le destinazioni gestionali si valutano in base al loro perimetro effettivo.
                 </p>
             </div>
 
@@ -625,7 +625,7 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Nella maggior parte dei casi, no. DataUnchain si collega al gestionale utilizzando le credenziali di accesso esistenti (username e password di un utente con permessi di scrittura, oppure API key se disponibile). Non richiediamo configurazioni lato server del gestionale, apertura di porte firewall verso l'esterno, o installazione di componenti aggiuntivi. L'unico requisito e che DataUnchain possa raggiungere il gestionale via rete locale — cosa che avviene naturalmente essendo installato on-premise sulla stessa rete del cliente.
+                    Nella maggior parte dei casi, no. DataUnchain si collega al gestionale utilizzando le credenziali di accesso esistenti (username e password di un utente con permessi di scrittura, oppure API key se disponibile). Non richiediamo configurazioni lato server del gestionale, apertura di porte firewall verso l'esterno, o installazione di componenti aggiuntivi. DataUnchain deve poter raggiungere il gestionale tramite la rete autorizzata. Questa connessione si configura separatamente dall’accesso al servizio AI. Nella verifica del collegamento al gestionale, conferma che l’account abbia i permessi necessari per il flusso scelto. Per la lettura, controlla il profilo modello, l’autorizzazione della rete e il deployment europeo previsto per la produzione. L’operatore può così distinguere un problema di estrazione da un problema di consegna al gestionale.
                 </div>
             </details>
 
@@ -661,7 +661,7 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Ogni adapter implementa il metodo di autenticazione nativo del gestionale corrispondente. Supportiamo OAuth2 con refresh token automatico (Fatture in Cloud, Salesforce), API key/Private App Token (HubSpot, Airtable), autenticazione session-based con rinnovo automatico (SAP Business One), credenziali database dirette (Zucchetti, import SQL), e XML-RPC con API key (Odoo). Le credenziali sono salvate in modo sicuro nel file di configurazione locale, cifrate con la master key dell'istanza. Nessuna credenziale viene mai trasmessa a server esterni.
+                    Ogni adapter implementa il metodo di autenticazione nativo del gestionale corrispondente. Supportiamo OAuth2 con refresh token automatico (Fatture in Cloud, Salesforce), API key/Private App Token (HubSpot, Airtable), autenticazione session-based con rinnovo automatico (SAP Business One), credenziali database dirette (Zucchetti, import SQL), e XML-RPC con API key (Odoo). Le credenziali sono salvate in modo sicuro nel file di configurazione locale, cifrate con la master key dell'istanza. Le credenziali si usano per autenticarsi presso la destinazione autorizzata per ogni adapter.
                 </div>
             </details>
 
@@ -685,7 +685,7 @@ description: "DataUnchain si integra nativamente con Fatture in Cloud, TeamSyste
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Si, anzi e lo scenario ideale. Essendo DataUnchain stesso un software on-premise, l'integrazione con gestionali installati localmente e nativa e diretta — senza necessita di tunnel, VPN o proxy. DataUnchain e il gestionale operano sulla stessa rete locale, garantendo latenza minima e massima sicurezza. Questo e particolarmente rilevante per le installazioni Mexal/Passepartout, Zucchetti e TeamSystem Enterprise che nella maggior parte dei casi sono installate su server locali dello studio o dell'azienda.
+                    Sì. L’installazione può comunicare con un gestionale locale tramite la rete aziendale autorizzata. Il collegamento tra connettore e gestionale resta distinto da quello tra worker e motore di lettura, che per la produzione richiede un servizio europeo verificato. Questo vale per installazioni locali come Mexal/Passepartout, Zucchetti e TeamSystem Enterprise.
                 </div>
             </details>
         </div>

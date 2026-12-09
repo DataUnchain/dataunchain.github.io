@@ -17,7 +17,7 @@ description: "Independent benchmark comparing LLMs for enterprise document extra
 
       <div class="bg-brand-teal/10 border border-brand-teal/20 rounded-2xl p-6 my-8">
         <strong class="text-brand-tealLight">DISCLOSURE:</strong>
-        <p class="text-gray-300 mt-2">This benchmark was conducted by DataUnchain's engineering team using documents from our production customer base (anonymized). We are not neutral parties — DataUnchain VLM is the model DataUnchain uses in production. We have published methodology details and acknowledge limitations so that readers can assess the results critically. We believe the data is accurate but encourage readers to run their own evaluations on their specific document types.</p>
+        <p class="text-gray-300 mt-2">This benchmark was conducted by DataUnchain's engineering team using documents from our production customer base (anonymized). We are not neutral parties — DataUnchain VLM was the model used in this historical configuration. We have published methodology details and acknowledge limitations so that readers can assess the results critically. We believe the data is accurate but encourage readers to run their own evaluations on their specific document types. The current AI reading workflow requires a verified European deployment for production.</p>
       </div>
 
       <!-- Introduction and Methodology -->
@@ -84,7 +84,7 @@ description: "Independent benchmark comparing LLMs for enterprise document extra
               <td class="py-3 pr-8">7.6B</td>
               <td class="py-3 pr-8">Native</td>
               <td class="py-3 pr-8">Q4_K_M</td>
-              <td class="py-3">DataUnchain primary model</td>
+              <td class="py-3">Primary model in the historical test</td>
             </tr>
             <tr class="border-b border-white/5 hover:bg-white/5">
               <td class="py-3 pr-8 font-medium text-white">DataUnchain VLM 72B</td>
@@ -755,7 +755,7 @@ description: "Independent benchmark comparing LLMs for enterprise document extra
         </table>
       </div>
 
-      <p><strong class="text-white">Why we choose DataUnchain VLM 7B for DataUnchain:</strong> The combination of leading open-weight accuracy, low VRAM requirements (runs on a 10GB consumer GPU), fast inference (440 docs/hour), excellent JSON reliability (99.2% parse success), low hallucination rate (1.4%), and strong multilingual performance makes it the optimal choice for enterprise document processing where data cannot leave the building. The 1.3–2 percentage point accuracy gap versus GPT-4V is a reasonable trade for complete data sovereignty and zero recurring cloud cost.</p>
+      <p><strong class="text-white">Why the historical configuration used DataUnchain VLM 7B:</strong> The combination of leading open-weight accuracy, low VRAM requirements (runs on a 10GB consumer GPU), fast inference (440 docs/hour), excellent JSON reliability (99.2% parse success), low hallucination rate (1.4%), and strong multilingual performance makes it the optimal choice for enterprise document processing where data cannot leave the building. The 1.3–2 percentage point accuracy gap versus GPT-4V is a reasonable trade for complete data sovereignty and zero recurring cloud cost.</p>
 
       <!-- Limitations -->
       <h2 class="text-2xl font-black font-display text-white mt-12 mb-4">Limitations of This Benchmark</h2>
@@ -788,10 +788,10 @@ description: "Independent benchmark comparing LLMs for enterprise document extra
       <p>DataUnchain VLM 7B in Q4_K_M quantization requires approximately 9GB VRAM. It will run on any NVIDIA GPU with 10GB+ VRAM: RTX 3080 (10GB), RTX 4070, RTX 4080, RTX 4090. It will not fit on an RTX 3080 (8GB version) or RTX 3070. CPU-only inference is possible but extremely slow (~3-5 minutes per document), which is not practical for production use.</p>
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">How does DataUnchain VLM 7B compare to commercial IDP platforms?</h3>
-      <p>We do not have benchmark data comparing to commercial IDP platforms (ABBYY, Hyperscience, AWS Textract, Google Document AI) because we do not have access to comparable test sets across those platforms. In our customer deployments, we observe accuracy competitive with commercial platforms on standard invoice extraction, with the advantage of zero cloud data transmission and no per-document pricing.</p>
+      <p>We do not have benchmark data comparing to commercial IDP platforms (ABBYY, Hyperscience, AWS Textract, Google Document AI) because we do not have access to comparable test sets across those platforms. The figures shown here describe the historical local configuration, with different processing and pricing assumptions from a hosted AI reading service.</p>
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">Is DataUnchain VLM 7B fine-tuned for document extraction?</h3>
-      <p>No. DataUnchain uses the base DataUnchain VLM 7B model without fine-tuning. Performance improvements come from prompt engineering, extraction schema design, and post-processing validation — not from model fine-tuning. This means customers benefit from any general improvements to the base model when they upgrade model versions, without needing to re-run fine-tuning pipelines.</p>
+      <p>No. The historical test used the base DataUnchain VLM 7B model without fine-tuning. Performance improvements come from prompt engineering, extraction schema design, and post-processing validation — not from model fine-tuning. This means customers benefit from any general improvements to the base model when they upgrade model versions, without needing to re-run fine-tuning pipelines.</p>
 
       <h3 class="text-xl font-bold font-display text-white mt-8 mb-3">What happens when the model returns invalid JSON?</h3>
       <p>DataUnchain's post-processing layer applies JSON repair heuristics (fixing trailing commas, missing brackets, escaped quotes) that successfully recover approximately 60% of malformed JSON outputs. The remaining 40% of parse failures result in the document being routed to NEEDS_REVIEW status with a "parse failure" error flag, where a human reviewer enters the data manually from the original document.</p>
@@ -804,7 +804,7 @@ description: "Independent benchmark comparing LLMs for enterprise document extra
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. The benchmark above describes the historical configuration. Production AI reading now requires a verified European deployment.</p>
         <a href="https://forms.gle/tYPTaRX1UdsLwaGM6" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

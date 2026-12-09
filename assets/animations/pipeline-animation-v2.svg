@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="DataUnchain: da documento PDF a dati strutturati, 100% in locale">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="DataUnchain: da documento PDF a dati strutturati, lettura AI europea per la produzione">
 <defs>
   <style>
     @keyframes scanMove {
@@ -232,8 +232,8 @@
 </g>
 
 <!-- Center label -->
-<text x="430" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#5EEAD4" opacity="0.5">100%</text>
-<text x="430" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#5EEAD4" opacity="0.5">LOCALE</text>
+<text x="430" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#5EEAD4" opacity="0.5">AI</text>
+<text x="430" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#5EEAD4" opacity="0.5">IN EUROPA</text>
 
 <!-- ═══════════════════════════════════════════ -->
 <!-- RIGHT: STRUCTURED DATA OUTPUT             -->
@@ -308,7 +308,7 @@
 <!-- BOTTOM BADGE — on-premise guarantee       -->
 <!-- ═══════════════════════════════════════════ -->
 <g class="badge">
-  <text x="430" y="367" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#5EEAD4" opacity="0.45" letter-spacing="0.5">Nessun dato ha lasciato la tua rete</text>
+  <text x="430" y="367" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#5EEAD4" opacity="0.45" letter-spacing="0.5">Server europei verificati richiesti in produzione</text>
 </g>
 
 </svg>

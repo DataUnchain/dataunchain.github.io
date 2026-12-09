@@ -3,7 +3,7 @@ layout: default
 title: "Architettura & Privacy — DataUnchain"
 lang: it
 locale: it_IT
-description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama, PostgreSQL, zero telemetria, GDPR by design. Come funziona un sistema di estrazione documenti 100% on-premise."
+description: "Architettura di DataUnchain: installazione Docker, archivio dedicato e motore di lettura AI su server europei come requisito per la produzione. Perimetro di trattamento e GDPR."
 ---
 
 <!-- Hero -->
@@ -17,15 +17,14 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             🏗️ Architettura & Privacy
         </div>
         <h1 class="text-5xl lg:text-7xl font-black font-display mb-6 leading-[0.95]">
-            Zero Cloud. Zero Telemetria.<br>
+            Lettura AI su server europei.<br>
             <span class="gradient-text">I tuoi dati restano tuoi.</span>
         </h1>
         <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-4">
-            DataUnchain non invia un solo byte su internet. L'intera pipeline di estrazione documentale
-            gira sulla tua infrastruttura, con un'architettura progettata da zero per la
-            <strong class="text-white">sovranita digitale</strong> dei tuoi dati aziendali.
+            DataUnchain conserva originali, risultati e revisioni nell’installazione dedicata. Per usare documenti reali, il motore di lettura AI richiede un servizio su server europei con un perimetro di trattamento verificato. L’architettura mantiene separati il lavoro di lettura e l’archivio per la
+            <strong class="text-white">gestione controllata</strong> dei tuoi dati aziendali.
         </p>
-        <p class="text-sm text-gray-500 mb-10">Docker Compose · VLM locale · PostgreSQL · GDPR by design · Air-Gap ready</p>
+        <p class="text-sm text-gray-500 mb-10">Docker Compose · Motore di visione AI · SQLite / PostgreSQL · Perimetro europeo per la produzione</p>
     </div>
 </section>
 
@@ -44,26 +43,16 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                 <div class="text-4xl mb-5">🛡️</div>
                 <h3 class="text-xl font-bold font-display mb-3 text-white">Privacy by Design</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    La privacy non e un'opzione da attivare. L'architettura e costruita in modo che i dati
-                    non possano fisicamente lasciare il perimetro aziendale. Non esiste un flag "invia dati in cloud"
-                    perche non esiste il codice per farlo. Nessuna chiamata HTTP verso endpoint esterni, nessun SDK
-                    di analytics, nessun tracker. La privacy e garantita dall'assenza stessa del codice che potrebbe violarla.
-                    Questa scelta e irreversibile by design: non si tratta di una policy, ma di un vincolo architetturale
-                    fisico codificato nell'infrastruttura.
+                    La protezione dei dati parte da come è progettato il flusso. Il sistema conserva nell’installazione i file originali, i risultati e le revisioni. Quando serve la lettura, invia al servizio AI le pagine preparate, le istruzioni e lo schema dei campi da estrarre. Prima di usare documenti reali, l’installazione richiede un deployment europeo verificato. Le condizioni del fornitore, la conservazione dei dati e l’eventuale uso di canali esterni vengono valutati per lo specifico flusso documentale. L’operatore può verificare i risultati sull’originale e vedere quale profilo è stato usato.
                 </p>
             </div>
 
             <!-- Zero Trust Esterno -->
             <div class="card-glow bg-brand-dark rounded-3xl p-8">
                 <div class="text-4xl mb-5">🔒</div>
-                <h3 class="text-xl font-bold font-display mb-3 text-white">Zero Trust esterno</h3>
+                <h3 class="text-xl font-bold font-display mb-3 text-white">Connessioni autorizzate</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    Nessun servizio esterno e considerato affidabile. L'unica comunicazione in uscita consentita e quella
-                    verso il connettore ERP configurato dall'utente — e anche quella avviene su rete locale o VPN aziendale.
-                    Il modello AI gira su Ollama in locale. Il database e locale. La coda di lavoro e locale. Il dashboard
-                    e locale. Non esistono dipendenze runtime su servizi cloud di terze parti. Se domani AWS, Google o
-                    Azure smettessero di esistere, DataUnchain continuerebbe a funzionare esattamente come prima, perche
-                    non ha mai avuto bisogno di loro.
+                    L’installazione accede all’esterno quando il flusso lo richiede. Per la lettura, il worker si collega all’endpoint del modello definito nel profilo autorizzato. Il database, la coda e l’archivio restano nell’installazione. L’eventuale canale Telegram e le integrazioni gestionali hanno destinazioni proprie, da autorizzare separatamente. Una chiamata fallita resta visibile in coda, con il suo esito e il consumo quando noto. Il modello usato è quello registrato nel job e qualsiasi cambio richiede una scelta esplicita.
                 </p>
             </div>
 
@@ -72,11 +61,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                 <div class="text-4xl mb-5">🎯</div>
                 <h3 class="text-xl font-bold font-display mb-3 text-white">Minimo privilegio</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    Ogni componente ha accesso solo alle risorse strettamente necessarie al suo funzionamento. Il container
-                    del VLM vede solo la directory dei documenti in input e quella dei risultati. Il container del database
-                    non ha accesso al filesystem dei documenti. Il container del dashboard non ha accesso diretto al modello.
-                    I container comunicano esclusivamente attraverso reti Docker isolate e volumi condivisi minimali. Se un
-                    componente viene compromesso, il blast radius e contenuto al singolo container senza propagazione laterale.
+                    Ogni componente accede alle risorse necessarie per il proprio compito. Il worker usa le credenziali server per invocare il motore di lettura. Il frontend accede all’API autenticata per mostrare dati, file e risultati. I volumi conservano documenti e database anche quando si sostituiscono i container. Le credenziali dei provider si configurano fuori dal frontend e il profilo modello contiene i riferimenti ai segreti. La revisione e l’approvazione restano collegate all’identità che ha eseguito l’azione.
                 </p>
             </div>
 
@@ -85,11 +70,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                 <div class="text-4xl mb-5">📖</div>
                 <h3 class="text-xl font-bold font-display mb-3 text-white">Trasparenza totale</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    Il codice sorgente e disponibile su GitHub. Puoi ispezionare ogni singola riga, verificare che non
-                    esistano backdoor, che non ci siano chiamate nascoste a servizi esterni, che la pipeline faccia
-                    esattamente quello che dichiariamo. Non devi fidarti della nostra parola — puoi leggere il codice.
-                    Ogni commit e tracciabile, ogni modifica e documentata, ogni dipendenza e verificabile. La sicurezza
-                    through obscurity e il passato. La sicurezza attraverso la trasparenza e il presente.
+                    Il codice e la configurazione dei servizi si possono ispezionare per seguire le connessioni in uscita, i volumi e i passaggi di elaborazione. Per ogni job vengono fissati il profilo del modello, le istruzioni, lo schema e le pagine usate. I tentativi rimangono tracciati con l’esito e, quando disponibili, i consumi. Originali, risultati e correzioni rimangono consultabili per ricostruire com’è stato prodotto il dato poi approvato.
                 </p>
             </div>
 
@@ -105,8 +86,8 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             <div class="inline-block px-4 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/20 text-brand-tealLight text-xs font-bold tracking-widest uppercase mb-6">
                 ⚙️ Stack Tecnologico
             </div>
-            <h2 class="text-4xl font-black font-display mb-4">Ogni componente gira sulla tua macchina</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">L'intero sistema e orchestrato da Docker Compose. Ogni servizio e un container isolato, con risorse definite, limiti di memoria e rete dedicata. Nessun componente richiede accesso a internet per funzionare.</p>
+            <h2 class="text-4xl font-black font-display mb-4">I servizi applicativi e il motore di lettura</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Docker Compose avvia API, worker e, quando configurato, il servizio Telegram. Archivio e configurazione usano volumi dedicati. Il motore AI è un servizio esterno: l’installazione deve poter raggiungere l’endpoint autorizzato. Per la produzione il perimetro del deployment deve essere verificato in Europa.</p>
         </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -118,9 +99,8 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <h3 class="text-lg font-bold font-display text-white">Docker Compose</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    L'orchestratore dell'intera pipeline. Un singolo file <code class="text-brand-tealLight bg-brand-dark px-1.5 py-0.5 rounded text-xs">docker-compose.yml</code>
-                    definisce tutti i servizi, le reti, i volumi e le dipendenze. Un comando per avviare, un comando per fermare.
-                    Non servono Kubernetes, Terraform o infrastruttura cloud. La semplicita operativa e un requisito, non un compromesso.
+                    L'orchestratore dell'intera pipeline. Un singolo file <code class="text-brand-tealLight bg-brand-dark px-1.5 py-0.5 rounded text-xs">docker-compose.cloud.yml</code>
+                    definisce i servizi applicativi, i volumi, le reti e i controlli di salute. API e worker condividono l’archivio e la coda persistente. Il servizio Telegram si attiva con il proprio profilo. Il deployment del modello e le credenziali si configurano separatamente dal ciclo di avvio dei container.
                 </p>
                 <div class="text-xs text-gray-500">Orchestrazione · Reti isolate · Volume management</div>
             </div>
@@ -129,15 +109,12 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             <div class="card-glow bg-brand-surface rounded-3xl p-8 border border-white/5">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-xl bg-brand-teal/10 border border-brand-teal/20 flex items-center justify-center text-brand-tealLight font-bold text-lg">🧠</div>
-                    <h3 class="text-lg font-bold font-display text-white">Ollama — VLM locale</h3>
+                    <h3 class="text-lg font-bold font-display text-white">Modello di visione · Lettura AI</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Il cuore dell'intelligenza artificiale. Ollama serve il nostro VLM proprietario interamente in locale, sulla GPU
-                    del tuo server. Non e un wrapper per API cloud — e un runtime completo che carica i pesi del modello nella
-                    VRAM della tua scheda grafica. Il modello non comunica con l'esterno: riceve immagini di documenti come input
-                    e restituisce JSON strutturato come output. Tutto avviene in memoria locale, senza mai toccare la rete.
+                    Il modello di visione legge immagini di pagine, comprende intestazioni, tabelle e relazioni tra campi, poi restituisce dati secondo uno schema. L’installazione prepara le pagine e il worker invoca il profilo di lettura configurato. Per la produzione è richiesto un deployment verificato su server europei, con condizioni di trattamento definite. Il profilo registra modello, limiti, versione e parametri. L’operatore può confrontare i dati estratti con il documento originale nell’archivio.
                 </p>
-                <div class="text-xs text-gray-500">GPU NVIDIA · VRAM 16GB+ · Inference locale</div>
+                <div class="text-xs text-gray-500">Modelli di visione · Output strutturato · Deployment europeo per la produzione</div>
             </div>
 
             <!-- FastAPI -->
@@ -162,57 +139,46 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <h3 class="text-lg font-bold font-display text-white">PostgreSQL / SQLite</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Persistenza dati interamente locale. PostgreSQL per deployment enterprise con volumi elevati; SQLite per
-                    installazioni piu leggere o ambienti di test. Entrambi girano in container Docker con volumi persistenti
-                    mappati su disco locale. I dati estratti, i log di audit, le metriche di accuratezza e lo stato della pipeline
-                    sono tutti nel tuo database, sotto il tuo controllo.
+                    Il volume dell’installazione conserva documenti originali, revisioni, dati strutturati e audit. SQLite è la configurazione operativa documentata e il repository supporta anche PostgreSQL. Il database registra lo stato della coda e i profili effettivi dei tentativi, mentre le immagini e i file originali risiedono nell’archivio dell’installazione. I criteri di conservazione si definiscono per ciascun ambiente.
                 </p>
-                <div class="text-xs text-gray-500">Volume persistente · Backup giornaliero · Audit trail</div>
+                <div class="text-xs text-gray-500">Volume persistente · Esportazione · Audit trail</div>
             </div>
 
             <!-- Redis Queue -->
             <div class="card-glow bg-brand-surface rounded-3xl p-8 border border-white/5">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-lg">📮</div>
-                    <h3 class="text-lg font-bold font-display text-white">Redis Queue</h3>
+                    <h3 class="text-lg font-bold font-display text-white">Coda persistente</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Coda di lavoro asincrona per la gestione dei documenti. Quando un documento viene caricato, entra in coda
-                    e viene processato dal worker in ordine FIFO. Questo permette di gestire batch di centinaia di documenti
-                    senza bloccare l'interfaccia utente, con retry automatico in caso di errore e backoff esponenziale per evitare
-                    sovraccarichi. La coda e persistente: un riavvio del sistema non perde i lavori pendenti.
+                    Quando un documento viene caricato, entra nella coda persistente. Il worker acquisisce il job, prepara le pagine e registra il tentativo prima della chiamata al modello. Se il servizio si interrompe durante la lettura, il job conserva l’esito incerto e rende esplicito il rischio di fatturazione prima di qualunque ripetizione manuale.
                 </p>
-                <div class="text-xs text-gray-500">Asincrono · Retry automatico · Persistenza</div>
+                <div class="text-xs text-gray-500">Asincrono · Esiti tracciati · Persistenza</div>
             </div>
 
             <!-- Streamlit Dashboard -->
             <div class="card-glow bg-brand-surface rounded-3xl p-8 border border-white/5">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold font-bold text-lg">📊</div>
-                    <h3 class="text-lg font-bold font-display text-white">Streamlit Dashboard</h3>
+                    <h3 class="text-lg font-bold font-display text-white">Pannello di revisione React</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Interfaccia web locale per monitorare lo stato della pipeline, visualizzare i risultati delle estrazioni,
-                    verificare i punteggi di confidenza e gestire i documenti che richiedono revisione umana. Dashboard accessibile
-                    solo dalla rete locale o VPN. Nessun dato transita su servizi di hosting esterni. L'interfaccia e uno
-                    strumento interno, non un SaaS esposto su internet.
+                    L’interfaccia web permette di caricare documenti, seguire la coda e rivedere le estrazioni con il PDF o l’immagine originale accanto. L’operatore raggiunge la pagina o la riga interessata, salva le correzioni in una revisione e approva la versione da esportare. Il pannello è servito dall’API della stessa installazione. Accesso e connessione si configurano secondo le regole aziendali, per esempio tramite un accesso protetto o una VPN.
                 </p>
-                <div class="text-xs text-gray-500">Monitoraggio · Review manuale · Rete locale</div>
+                <div class="text-xs text-gray-500">Stato della coda · Originale affiancato · Revisione</div>
             </div>
 
             <!-- Prometheus Metrics -->
             <div class="card-glow bg-brand-surface rounded-3xl p-8 border border-white/5">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 font-bold text-lg">📈</div>
-                    <h3 class="text-lg font-bold font-display text-white">Prometheus Metrics</h3>
+                    <h3 class="text-lg font-bold font-display text-white">Metriche operative</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Endpoint <code class="text-brand-tealLight bg-brand-dark px-1.5 py-0.5 rounded text-xs">/metrics</code>
-                    compatibile Prometheus per esportare metriche operative: documenti processati, tempo medio di elaborazione,
-                    tasso di errore, utilizzo GPU, dimensione coda. Integrabile con Grafana per dashboard personalizzate. Le
-                    metriche restano nel tuo stack di monitoring — nessun dato viene inviato a servizi di telemetria esterni.
+                    L’endpoint <code class="text-brand-tealLight bg-brand-dark px-1.5 py-0.5 rounded text-xs">/queue-status</code>
+                    espone lo stato operativo della coda. Ai tempi dei job si affiancano esito del tentativo e consumi del modello quando disponibili. L’audit distingue chi invia, chi corregge e chi approva un documento. La conservazione dei log applicativi e le condizioni del servizio di lettura si configurano secondo le responsabilità della rispettiva infrastruttura.
                 </p>
-                <div class="text-xs text-gray-500">Grafana-ready · Custom metrics · Zero telemetria</div>
+                <div class="text-xs text-gray-500">Coda · Tempi di elaborazione · Consumi</div>
             </div>
 
             <!-- Connettore ERP -->
@@ -222,10 +188,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <h3 class="text-lg font-bold font-display text-white">Connettore ERP</h3>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                    Modulo adapter configurabile per l'invio dei dati estratti al gestionale aziendale. Supporta connessioni
-                    dirette a database, API REST locali, o integrazioni personalizzate. L'unico punto di uscita controllato
-                    dei dati, sempre verso sistemi interni. Ogni invio e loggato con timestamp, payload e risposta del
-                    gestionale per audit trail completo. Retry con backoff esponenziale in caso di errore temporaneo.
+                    Il connettore si configura per la destinazione aziendale. Sono possibili scambi con database, API REST o sistemi accessibili tramite la rete aziendale, secondo l’integrazione prevista. Il flusso di revisione conserva la versione approvata pronta per il CSV gestionale. Ogni destinazione richiede una configurazione esplicita e gli esiti di integrazione possono essere registrati per distinguere una consegna da un tentativo non riuscito.
                 </p>
                 <div class="text-xs text-gray-500">Adapter pattern · Multi-ERP · Audit log</div>
             </div>
@@ -255,9 +218,9 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-10">
             <p class="text-xs font-bold uppercase tracking-widest text-brand-tealLight mb-3">Architettura in azione</p>
-            <h2 class="text-3xl font-black font-display">Il flusso che non lascia mai la tua rete.<br><span class="gradient-text">Garantito dall'architettura, non da una policy.</span></h2>
+            <h2 class="text-3xl font-black font-display">Dal documento alla revisione, poi al gestionale.<br><span class="gradient-text">Archivio dedicato e lettura AI su server europei per la produzione.</span></h2>
         </div>
-        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: documento in entrata, AI on-premise, dati strutturati nel gestionale"></object>
+        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: documento in entrata, lettura AI su server europei, dati strutturati nel gestionale"></object>
     </div>
 </section>
 
@@ -269,7 +232,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                 🔄 Flusso dei Dati
             </div>
             <h2 class="text-4xl font-black font-display mb-4">Il percorso di un documento</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">Dalla ricezione all'inserimento nel gestionale, ogni passaggio avviene su infrastruttura locale. Ecco esattamente cosa succede quando carichi un documento.</p>
+            <p class="text-gray-400 max-w-2xl mx-auto">Dalla ricezione all’uscita verso il gestionale, DataUnchain conserva gli originali e registra ogni passaggio. Per la lettura, il worker invia le pagine preparate al modello autorizzato. Ecco cosa succede quando carichi un documento.</p>
         </div>
 
         <div class="relative">
@@ -281,19 +244,19 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                 </div>
                 <div class="space-y-4 text-xs">
                     <div class="text-gray-500">## STEP 1 — Ingresso documento</div>
-                    <div class="text-white">📄 Documento (PDF/immagine) → <span class="text-brand-tealLight">filesystem locale</span> /data/input/</div>
+                    <div class="text-white">📄 Documento (PDF/immagine) → <span class="text-brand-tealLight">archivio dell’installazione</span> /data/originals/</div>
                     <div class="text-gray-500 pl-4">→ Validazione formato, dimensione, integrità</div>
                     <div class="text-gray-500 pl-4">→ Assegnazione UUID univoco + timestamp</div>
-                    <div class="text-gray-500 pl-4">→ Inserimento in coda Redis (FIFO)</div>
+                    <div class="text-gray-500 pl-4">→ Inserimento nella coda persistente</div>
 
                     <div class="border-t border-white/5 my-4"></div>
 
                     <div class="text-gray-500">## STEP 2 — Elaborazione VLM</div>
-                    <div class="text-white">🧠 Worker preleva dalla coda → invio a <span class="text-brand-tealLight">Ollama (VLM locale)</span></div>
+                    <div class="text-white">🧠 Worker preleva dalla coda → invio a <span class="text-brand-tealLight">servizio AI autorizzato</span></div>
                     <div class="text-gray-500 pl-4">→ Conversione pagine in immagini ad alta risoluzione</div>
-                    <div class="text-gray-500 pl-4">→ Il VLM proprietario analizza layout, tabelle, testo</div>
-                    <div class="text-gray-500 pl-4">→ Output: JSON strutturato con campi estratti + confidence score</div>
-                    <div class="text-gray-500 pl-4">→ Nessuna chiamata di rete: tutto in <span class="text-brand-tealLight">VRAM locale</span></div>
+                    <div class="text-gray-500 pl-4">→ Il modello di visione legge layout, tabelle e campi</div>
+                    <div class="text-gray-500 pl-4">→ Output: JSON strutturato con campi estratti</div>
+                    <div class="text-gray-500 pl-4">→ Per il lavoro reale, chiamata a un <span class="text-brand-tealLight">deployment europeo verificato</span></div>
 
                     <div class="border-t border-white/5 my-4"></div>
 
@@ -301,31 +264,31 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <div class="text-white">✅ FastAPI riceve il JSON → <span class="text-brand-tealLight">validazione e normalizzazione</span></div>
                     <div class="text-gray-500 pl-4">→ Validazione XSD per FatturaPA XML</div>
                     <div class="text-gray-500 pl-4">→ Normalizzazione importi, date, codici fiscali</div>
-                    <div class="text-gray-500 pl-4">→ Calcolo confidence score aggregato</div>
-                    <div class="text-gray-500 pl-4">→ Salvataggio in <span class="text-brand-tealLight">PostgreSQL locale</span></div>
+                    <div class="text-gray-500 pl-4">→ Controlli di coerenza e campi da rivedere</div>
+                    <div class="text-gray-500 pl-4">→ Salvataggio in <span class="text-brand-tealLight">database dell’installazione</span></div>
 
                     <div class="border-t border-white/5 my-4"></div>
 
-                    <div class="text-gray-500">## STEP 4 — Decisione di routing</div>
-                    <div class="text-white">🔀 Confidence ≥ soglia → <span class="text-green-400">invio automatico ERP</span></div>
-                    <div class="text-white">🔀 Confidence &lt; soglia → <span class="text-brand-gold">coda revisione umana</span></div>
-                    <div class="text-gray-500 pl-4">→ Dashboard Streamlit per verifica e correzione</div>
+                    <div class="text-gray-500">## STEP 4 — Revisione dell’operatore</div>
+                    <div class="text-white">🔀 Revisione approvata → <span class="text-green-400">dati pronti per l’export</span></div>
+                    <div class="text-white">🔀 Dati da verificare → <span class="text-brand-gold">coda revisione umana</span></div>
+                    <div class="text-gray-500 pl-4">→ Pannello React con originale e dati affiancati</div>
 
                     <div class="border-t border-white/5 my-4"></div>
 
                     <div class="text-gray-500">## STEP 5 — Push al gestionale</div>
                     <div class="text-white">🔌 Connettore ERP → <span class="text-brand-tealLight">rete locale / VPN</span></div>
                     <div class="text-gray-500 pl-4">→ Adapter specifico per il gestionale di destinazione</div>
-                    <div class="text-gray-500 pl-4">→ Retry con backoff esponenziale in caso di errore</div>
-                    <div class="text-gray-500 pl-4">→ Log JSON completo: payload, risposta, timestamp</div>
+                    <div class="text-gray-500 pl-4">→ Esito dell’invio registrato per eventuale ripresa</div>
+                    <div class="text-gray-500 pl-4">→ Audit della revisione e dell’uscita</div>
 
                     <div class="border-t border-white/5 my-6"></div>
 
                     <div class="text-brand-tealLight font-bold text-sm">
-                        ⮕ In nessun momento i dati transitano su internet.
+                        ⮕ Le pagine preparate vengono inviate al motore AI configurato.
                     </div>
                     <div class="text-brand-tealLight font-bold text-sm">
-                        ⮕ Ogni byte resta nel perimetro della tua infrastruttura.
+                        ⮕ Originali e revisioni rimangono nell’archivio dell’installazione.
                     </div>
                 </div>
             </div>
@@ -370,13 +333,9 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             </div>
 
             <div class="card-glow bg-brand-dark rounded-3xl p-8">
-                <h3 class="text-lg font-bold font-display text-white mb-3">🔄 Retry con Backoff Esponenziale</h3>
+                <h3 class="text-lg font-bold font-display text-white mb-3">🔄 Recupero dei job e costi</h3>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    Ogni operazione critica (invio ERP, elaborazione VLM, scrittura database) e protetta da un meccanismo
-                    di retry con backoff esponenziale. In caso di errore temporaneo, il sistema riprova automaticamente
-                    con intervalli crescenti (1s, 2s, 4s, 8s...) fino a un massimo configurabile. Dopo l'esaurimento dei
-                    tentativi, il documento viene marcato come "failed" con il dettaglio dell'errore per intervento manuale.
-                    Nessun documento viene perso silenziosamente.
+                    La coda persistente consente al worker di riprendere i job dopo un riavvio. Se l’interruzione arriva dopo l’invio al modello, il tentativo viene registrato come incerto perché potrebbe essere già stato fatturato. L’operatore può valutare l’esito e decidere se ripetere la lettura. La richiesta mantiene il profilo già associato al documento.
                 </p>
             </div>
 
@@ -425,8 +384,8 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             <div class="inline-block px-4 py-1.5 rounded-full bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald text-xs font-bold tracking-widest uppercase mb-6">
                 🇪🇺 GDPR & Compliance
             </div>
-            <h2 class="text-4xl font-black font-display mb-4">Conformita normativa by design</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">DataUnchain non "si adegua" al GDPR. E progettato in modo che la conformita sia una conseguenza naturale dell'architettura, non un'aggiunta retroattiva.</p>
+            <h2 class="text-4xl font-black font-display mb-4">Protezione dei dati e GDPR</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Per la produzione, DataUnchain richiede lettura AI su server europei con perimetro verificato. La conformità al GDPR dipende anche dalle condizioni del fornitore, dalle finalità del trattamento e dalle misure adottate per ogni installazione.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8">
@@ -441,13 +400,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     </div>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    L'articolo 25 del GDPR richiede che la protezione dei dati personali sia integrata nella progettazione
-                    dei sistemi fin dall'inizio. DataUnchain non ha bisogno di "adeguarsi" a questo articolo perche
-                    l'architettura on-premise e il principio fondante del progetto. I dati personali contenuti nei documenti
-                    aziendali (nomi, indirizzi, codici fiscali, IBAN) non lasciano mai l'infrastruttura del titolare del
-                    trattamento. Non esistono data transfer verso terzi perche non esistono terzi coinvolti nell'elaborazione.
-                    La minimizzazione dei dati e garantita dal fatto che il sistema estrae solo i campi esplicitamente
-                    configurati — nulla di piu, nulla di meno.
+                    L’articolo 25 del GDPR richiede di integrare la protezione dei dati personali nella progettazione e nelle impostazioni predefinite. DataUnchain distingue l’archivio dei file e delle revisioni dal servizio che legge le pagine. Lo schema definisce i campi da estrarre e il profilo fissa il modello ammesso per il singolo job. Anche se l’estrazione è limitata a campi definiti, la pagina inviata al modello può contenere altri dati personali. Prima dell’attivazione si verifica quali documenti servono al flusso, chi può consultarli e per quanto tempo conservarli. I test possono usare documenti sintetici nel perimetro autorizzato per il benchmark.
                 </p>
             </div>
 
@@ -456,18 +409,12 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                 <div class="flex items-center gap-4 mb-6">
                     <div class="w-14 h-14 rounded-2xl bg-brand-emerald/10 border border-brand-emerald/20 flex items-center justify-center text-brand-emerald text-2xl font-black font-display">28</div>
                     <div>
-                        <h3 class="text-lg font-bold font-display text-white">Art. 28 — Nessun Sub-Processor</h3>
+                        <h3 class="text-lg font-bold font-display text-white">Art. 28 — Responsabili e sub-responsabili</h3>
                         <p class="text-gray-500 text-xs">Responsabili del trattamento</p>
                     </div>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    L'articolo 28 disciplina il rapporto tra titolare e responsabile del trattamento, inclusi i sub-processor.
-                    Con DataUnchain, la catena dei sub-processor e vuota. Non ci sono fornitori cloud che elaborano i vostri dati.
-                    Non ci sono API di terze parti che ricevono il contenuto dei vostri documenti. Non ci sono provider di modelli
-                    AI che usano i vostri dati per addestrare i loro modelli. Questo semplifica drasticamente la compliance:
-                    niente DPIA per trasferimenti a terzi, niente valutazione di adeguatezza dei sub-processor, niente clausole
-                    contrattuali standard. Il trattamento avviene interamente nel perimetro del titolare, sotto il suo pieno
-                    e unico controllo.
+                    L’articolo 28 disciplina il rapporto tra il titolare del trattamento e i responsabili che operano per suo conto. Il servizio AI riceve le pagine necessarie alla lettura. Per i documenti aziendali si identificano i fornitori coinvolti, il deployment effettivo, le condizioni di trattamento, l’eventuale ricorso a sub-responsabili e le misure di sicurezza. L’accordo sul trattamento e i canali di ingresso autorizzati si valutano per l’installazione concreta. Telegram ha un perimetro distinto da quello dell’inferenza. I servizi usati nei benchmark sono autorizzati per i documenti di prova.
                 </p>
             </div>
 
@@ -481,12 +428,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     </div>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    L'articolo 32 richiede misure tecniche e organizzative adeguate al rischio. DataUnchain implementa:
-                    isolamento dei container Docker con reti dedicate, autenticazione su ogni endpoint, logging strutturato
-                    di ogni operazione, backup automatici giornalieri, health check continui, rate limiting, retry con backoff.
-                    L'architettura on-premise significa che le misure di sicurezza fisiche (accesso al data center, firewall
-                    perimetrale, segmentazione di rete) sono sotto il controllo diretto del cliente, senza dipendere dalla
-                    postura di sicurezza di un fornitore cloud terzo.
+                    L’articolo 32 richiede misure tecniche e organizzative adeguate al rischio. Nell’installazione DataUnchain, autenticazione, accesso ai volumi e audit supportano il controllo sui documenti e sulle revisioni. Il profilo del modello identifica esplicitamente il servizio autorizzato e il worker conserva lo stato dei tentativi. Protezione del traffico, cifratura dello storage, backup e ripristino vanno verificati sull’infrastruttura scelta. Sul lato del motore AI vanno verificati anche accessi, conservazione e misure operative del provider.
                 </p>
             </div>
 
@@ -500,14 +442,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     </div>
                 </div>
                 <p class="text-gray-400 text-sm leading-relaxed">
-                    La direttiva NIS2 introduce obblighi stringenti sulla sicurezza della supply chain digitale per le entita
-                    essenziali e importanti. DataUnchain riduce drasticamente la superficie di attacco della supply chain:
-                    nessuna dipendenza runtime da servizi cloud esterni, nessun fornitore terzo coinvolto nell'elaborazione
-                    dei dati, nessun componente che richiede connettivita internet per funzionare. Il codice sorgente e
-                    ispezionabile, le dipendenze software sono dichiarate e versionabili, i container Docker utilizzano
-                    immagini base ufficiali e verificabili. Per le organizzazioni soggette a NIS2, un'architettura on-premise
-                    e verificabile come DataUnchain semplifica significativamente la compliance con gli obblighi di due
-                    diligence sulla supply chain.
+                    La direttiva NIS2 prevede obblighi sulla sicurezza della catena di fornitura digitale per le organizzazioni a cui si applica. Nel flusso DataUnchain i componenti applicativi sono dichiarati nel deployment e il provider di lettura è identificato nel profilo. L’organizzazione può così includere i servizi AI, i canali di ingresso e le destinazioni gestionali nella valutazione dei propri fornitori. Le versioni dei componenti, i controlli di salute e l’audit aiutano a documentare incidenti e ripristini. Obblighi e misure si valutano in base al settore, alle configurazioni effettive e al rischio.
                 </p>
             </div>
 
@@ -523,8 +458,8 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             <div class="inline-block px-4 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/20 text-brand-tealLight text-xs font-bold tracking-widest uppercase mb-6">
                 ⚖️ Confronto
             </div>
-            <h2 class="text-4xl font-black font-display mb-4">On-Premise vs Cloud: i fatti</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">Non e un'opinione — e una conseguenza delle architetture. Ecco cosa cambia concretamente quando i dati non lasciano il tuo perimetro.</p>
+            <h2 class="text-4xl font-black font-display mb-4">Archivio e lettura AI: le differenze</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Per confrontare soluzioni di automazione documentale, chiedete dove risiedono gli originali, dove avviene l’inferenza, quali fornitori intervengono e come sono calcolati i costi per i volumi previsti.</p>
         </div>
 
         <div class="overflow-x-auto">
@@ -533,47 +468,47 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <tr class="border-b border-white/10">
                         <th class="text-left py-4 px-4 text-gray-400 font-normal uppercase tracking-wider text-xs">Criterio</th>
                         <th class="text-center py-4 px-4">
-                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/20 text-brand-tealLight text-xs font-bold">DataUnchain On-Premise</span>
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/20 text-brand-tealLight text-xs font-bold">DataUnchain · Installazione dedicata</span>
                         </th>
                         <th class="text-center py-4 px-4">
-                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-400 text-xs font-bold">Soluzione Cloud tipica</span>
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-400 text-xs font-bold">Soluzioni con archivio gestito</span>
                         </th>
                     </tr>
                 </thead>
                 <tbody class="text-sm">
                     <tr class="border-b border-white/5">
                         <td class="py-5 px-4 text-gray-300 font-medium">Dove risiedono i dati</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Sul tuo server, sempre</td>
-                        <td class="py-5 px-4 text-center text-gray-500">🔴 Data center del fornitore (US/EU)</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Originali e revisioni nell’installazione</td>
+                        <td class="py-5 px-4 text-center text-gray-500">🔴 Archivio nel perimetro del fornitore</td>
                     </tr>
                     <tr class="border-b border-white/5">
                         <td class="py-5 px-4 text-gray-300 font-medium">Sub-processor</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Zero — nessun terzo coinvolto</td>
-                        <td class="py-5 px-4 text-center text-gray-500">🔴 AWS/GCP/Azure + provider AI</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Fornitori e condizioni da verificare</td>
+                        <td class="py-5 px-4 text-center text-gray-500">🔴 Catena definita dal servizio scelto</td>
                     </tr>
                     <tr class="border-b border-white/5">
                         <td class="py-5 px-4 text-gray-300 font-medium">Connessione internet</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Non necessaria (air-gap)</td>
-                        <td class="py-5 px-4 text-center text-gray-500">🔴 Obbligatoria per ogni documento</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Necessaria per la lettura AI</td>
+                        <td class="py-5 px-4 text-center text-gray-500">🔴 Necessaria per upload ed elaborazione</td>
                     </tr>
                     <tr class="border-b border-white/5">
-                        <td class="py-5 px-4 text-gray-300 font-medium">Conformita GDPR</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 By design — nessun transfer</td>
-                        <td class="py-5 px-4 text-center text-gray-500">🟡 Richiede DPA, DPIA, SCC</td>
+                        <td class="py-5 px-4 text-gray-300 font-medium">Perimetro GDPR</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Deployment europeo verificato per la produzione</td>
+                        <td class="py-5 px-4 text-center text-gray-500">🟡 Geografia e condizioni da verificare</td>
                     </tr>
                     <tr class="border-b border-white/5">
-                        <td class="py-5 px-4 text-gray-300 font-medium">Costo per pagina</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Zero — hardware tuo</td>
-                        <td class="py-5 px-4 text-center text-gray-500">🔴 €0,01–0,10 per pagina</td>
+                        <td class="py-5 px-4 text-gray-300 font-medium">Costo di elaborazione</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Consumo del modello e licenza</td>
+                        <td class="py-5 px-4 text-center text-gray-500">🔴 Tariffe secondo il servizio</td>
                     </tr>
                     <tr class="border-b border-white/5">
                         <td class="py-5 px-4 text-gray-300 font-medium">Vendor lock-in</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Open-source, esportabile</td>
-                        <td class="py-5 px-4 text-center text-gray-500">🔴 Formato proprietario, API custom</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 CSV, profili modello e archivio esportabile</td>
+                        <td class="py-5 px-4 text-center text-gray-500">🔴 Formati e API secondo il servizio</td>
                     </tr>
                     <tr>
                         <td class="py-5 px-4 text-gray-300 font-medium">Audit trail</td>
-                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Log locali, pieno controllo</td>
+                        <td class="py-5 px-4 text-center text-brand-tealLight">🟢 Audit nella propria installazione</td>
                         <td class="py-5 px-4 text-center text-gray-500">🟡 Log nel cloud del fornitore</td>
                     </tr>
                 </tbody>
@@ -590,41 +525,41 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
             <div class="inline-block px-4 py-1.5 rounded-full bg-brand-teal/10 border border-brand-teal/20 text-brand-tealLight text-xs font-bold tracking-widest uppercase mb-6">
                 🚀 Deploy
             </div>
-            <h2 class="text-4xl font-black font-display mb-4">Un comando per partire</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">DataUnchain e progettato per essere installato e operativo in meno di 15 minuti. Nessun DevOps dedicato, nessuna infrastruttura cloud, nessuna configurazione complessa.</p>
+            <h2 class="text-4xl font-black font-display mb-4">Come si configura l’installazione</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">DataUnchain si avvia con Docker Compose. Prima di elaborare documenti serve configurare le credenziali, verificare la connessione e abilitare il profilo modello adatto all’ambiente. La preparazione dell’archivio e la verifica del profilo sono due passaggi distinti.</p>
         </div>
 
         <div class="grid lg:grid-cols-2 gap-8">
 
             <!-- Requisiti GPU -->
             <div class="card-glow bg-brand-dark rounded-3xl p-8">
-                <h3 class="text-xl font-bold font-display text-white mb-6">Requisiti hardware</h3>
+                <h3 class="text-xl font-bold font-display text-white mb-6">Requisiti dell’installazione</h3>
                 <div class="space-y-4">
                     <div class="flex items-start gap-4">
                         <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 text-sm flex-shrink-0 mt-0.5">✓</div>
                         <div>
-                            <p class="text-white font-medium">GPU NVIDIA con 16GB+ VRAM <span class="text-brand-tealLight text-xs">(raccomandato)</span></p>
-                            <p class="text-gray-500 text-sm">RTX 4090, RTX A4000, Tesla T4 o superiore. CUDA 11.8+. Per massime prestazioni e throughput elevato.</p>
+                            <p class="text-white font-medium">Accesso al servizio AI autorizzato <span class="text-brand-tealLight text-xs">(necessario)</span></p>
+                            <p class="text-gray-500 text-sm">Per la produzione, verificare che il deployment elabori nel perimetro europeo e che credenziali e destinazioni siano approvate.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
                         <div class="w-8 h-8 rounded-lg bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold text-sm flex-shrink-0 mt-0.5">~</div>
                         <div>
-                            <p class="text-white font-medium">CPU-only mode <span class="text-brand-gold text-xs">(supportato)</span></p>
-                            <p class="text-gray-500 text-sm">Funziona senza GPU con prestazioni ridotte. Adatto per POC, ambienti di test o volumi bassi (fino a ~50 documenti/giorno).</p>
+                            <p class="text-white font-medium">Risorse per API e worker <span class="text-brand-gold text-xs">(supportato)</span></p>
+                            <p class="text-gray-500 text-sm">L’host prepara le pagine, conserva i file e serve il pannello. Dimensionare CPU e memoria in base alla coda e alla complessità dei documenti.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
                         <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 text-sm flex-shrink-0 mt-0.5">✓</div>
                         <div>
-                            <p class="text-white font-medium">RAM: 16GB minimo, 32GB raccomandato</p>
-                            <p class="text-gray-500 text-sm">Per il modello AI, il database, la coda Redis e i servizi applicativi.</p>
+                            <p class="text-white font-medium">Memoria dimensionata per il carico</p>
+                            <p class="text-gray-500 text-sm">Serve a preparare e mostrare le pagine e a eseguire database, coda persistente e servizi applicativi.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-4">
                         <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 text-sm flex-shrink-0 mt-0.5">✓</div>
                         <div>
-                            <p class="text-white font-medium">Storage: 50GB+ per sistema + spazio documenti</p>
+                            <p class="text-white font-medium">Storage per applicazione e archivio</p>
                             <p class="text-gray-500 text-sm">SSD raccomandato per I/O veloce. Lo spazio documenti dipende dal volume aziendale.</p>
                         </div>
                     </div>
@@ -632,7 +567,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                         <div class="w-8 h-8 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 text-sm flex-shrink-0 mt-0.5">✓</div>
                         <div>
                             <p class="text-white font-medium">Docker Engine 24+ & Docker Compose v2</p>
-                            <p class="text-gray-500 text-sm">L'unico prerequisito software. Linux raccomandato per produzione; Windows/macOS per sviluppo.</p>
+                            <p class="text-gray-500 text-sm">Configurare l’host Docker e i volumi persistenti. La rete deve permettere le sole connessioni richieste dai flussi attivati.</p>
                         </div>
                     </div>
                 </div>
@@ -647,37 +582,37 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                             <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>terminal
                         </div>
                         <div class="space-y-2 text-xs">
-                            <div class="text-gray-500"># Clona il repository</div>
+                            <div class="text-gray-500"># Clona il repository del prodotto</div>
                             <div class="text-white">git clone https://github.com/dataunchain/dataunchain.git</div>
                             <div class="text-white">cd dataunchain</div>
-                            <div class="text-gray-500 mt-3"># Configura le variabili d'ambiente</div>
-                            <div class="text-white">cp .env.example .env</div>
-                            <div class="text-white">nano .env</div>
-                            <div class="text-gray-500 mt-3"># Avvia tutto con un comando</div>
-                            <div class="text-brand-tealLight font-bold">docker compose up -d</div>
+                            <div class="text-gray-500 mt-3"># Prepara la configurazione locale</div>
+                            <div class="text-white">python -m product.cloud.bootstrap</div>
+                            <div class="text-white">cd product</div>
+                            <div class="text-gray-500 mt-3"># Avvia i servizi con il profilo configurato</div>
+                            <div class="text-brand-tealLight font-bold">docker compose --env-file .env.cloud -f docker-compose.cloud.yml up -d</div>
                             <div class="text-gray-500 mt-3"># Verifica lo stato</div>
-                            <div class="text-white">docker compose ps</div>
-                            <div class="text-green-400 mt-2">✓ Tutti i servizi: healthy</div>
+                            <div class="text-white">docker compose -f docker-compose.cloud.yml ps</div>
+                            <div class="text-green-400 mt-2">✓ Verifica API, worker e profilo modello</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="card-glow bg-brand-dark rounded-3xl p-8">
-                    <h3 class="text-lg font-bold font-display text-white mb-3">Tempo di setup stimato</h3>
+                    <h3 class="text-lg font-bold font-display text-white mb-3">Passaggi prima di elaborare</h3>
                     <div class="flex items-center gap-6">
                         <div class="text-center">
-                            <div class="text-3xl font-black font-display text-brand-tealLight">5 min</div>
-                            <div class="text-gray-500 text-xs">Con GPU pronta</div>
+                            <div class="text-3xl font-black font-display text-brand-tealLight">1</div>
+                            <div class="text-gray-500 text-xs">Avvio dei servizi</div>
                         </div>
                         <div class="text-gray-600">|</div>
                         <div class="text-center">
-                            <div class="text-3xl font-black font-display text-brand-gold">15 min</div>
-                            <div class="text-gray-500 text-xs">Con download modello</div>
+                            <div class="text-3xl font-black font-display text-brand-gold">2</div>
+                            <div class="text-gray-500 text-xs">Profilo modello e credenziali</div>
                         </div>
                         <div class="text-gray-600">|</div>
                         <div class="text-center">
-                            <div class="text-3xl font-black font-display text-gray-400">0</div>
-                            <div class="text-gray-500 text-xs">Configurazione cloud</div>
+                            <div class="text-3xl font-black font-display text-gray-400">3</div>
+                            <div class="text-gray-500 text-xs">Verifica del perimetro</div>
                         </div>
                     </div>
                 </div>
@@ -693,62 +628,61 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-16">
             <div class="inline-block px-4 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/20 text-brand-gold text-xs font-bold tracking-widest uppercase mb-6">
-                ✈️ Air-Gap Mode
+                ✈️ Connettività
             </div>
-            <h2 class="text-4xl font-black font-display mb-4">Funziona senza internet. Davvero.</h2>
-            <p class="text-gray-400 max-w-2xl mx-auto">Dopo l'installazione iniziale (download immagini Docker e pesi del modello), DataUnchain puo operare in modalita completamente air-gapped — senza alcuna connessione di rete esterna.</p>
+            <h2 class="text-4xl font-black font-display mb-4">Quando serve accedere alla rete.</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">DataUnchain conserva il materiale di lavoro nell’installazione. Per estrarre dati e rileggere i campi dubbi, l’installazione deve raggiungere il motore AI. Prima di attivare il flusso produttivo, il deployment europeo e il percorso di rete devono essere verificati.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8">
 
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
-                <h3 class="text-xl font-bold font-display text-white mb-4">Cosa serve internet</h3>
+                <h3 class="text-xl font-bold font-display text-white mb-4">Per cosa serve la connessione</h3>
                 <div class="space-y-3">
                     <div class="flex items-start gap-3">
                         <span class="text-brand-gold flex-shrink-0 mt-0.5">→</span>
-                        <p class="text-gray-400 text-sm">Download iniziale delle immagini Docker (~3GB)</p>
+                        <p class="text-gray-400 text-sm">Download o aggiornamento delle immagini Docker</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-brand-gold flex-shrink-0 mt-0.5">→</span>
-                        <p class="text-gray-400 text-sm">Download iniziale dei pesi del VLM proprietario (~8GB)</p>
+                        <p class="text-gray-400 text-sm">Invio delle pagine al motore di visione autorizzato</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-brand-gold flex-shrink-0 mt-0.5">→</span>
-                        <p class="text-gray-400 text-sm">Aggiornamenti software (opzionali, quando disponibili)</p>
+                        <p class="text-gray-400 text-sm">Canali di ingresso o destinazioni esterne configurati</p>
                     </div>
                 </div>
                 <p class="text-gray-500 text-xs mt-6 border-t border-white/5 pt-4">
-                    Per ambienti completamente isolati, le immagini Docker e i pesi del modello possono essere trasferiti
-                    via supporto fisico (USB, disco esterno) senza mai connettere il server a internet.
+                    In reti con accessi limitati si concordano le destinazioni da autorizzare e si verifica il percorso verso il servizio AI. I trasferimenti di immagini Docker possono seguire le procedure interne.
                 </p>
             </div>
 
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
-                <h3 class="text-xl font-bold font-display text-white mb-4">Cosa NON serve internet</h3>
+                <h3 class="text-xl font-bold font-display text-white mb-4">Cosa gestisce l’installazione</h3>
                 <div class="space-y-3">
                     <div class="flex items-start gap-3">
                         <span class="text-green-400 flex-shrink-0 mt-0.5">✓</span>
-                        <p class="text-gray-400 text-sm">Elaborazione documenti — il VLM gira in locale</p>
+                        <p class="text-gray-400 text-sm">Originali ordinati e metadati dei documenti</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-green-400 flex-shrink-0 mt-0.5">✓</span>
-                        <p class="text-gray-400 text-sm">Estrazione dati strutturati — tutta la pipeline e locale</p>
+                        <p class="text-gray-400 text-sm">Dati strutturati, controlli e revisioni</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-green-400 flex-shrink-0 mt-0.5">✓</span>
-                        <p class="text-gray-400 text-sm">Dashboard di monitoraggio — Streamlit locale</p>
+                        <p class="text-gray-400 text-sm">Pannello di coda e interfaccia di revisione</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-green-400 flex-shrink-0 mt-0.5">✓</span>
-                        <p class="text-gray-400 text-sm">Invio dati al gestionale — rete locale/VPN</p>
+                        <p class="text-gray-400 text-sm">Esportazione verso la destinazione configurata</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-green-400 flex-shrink-0 mt-0.5">✓</span>
-                        <p class="text-gray-400 text-sm">Backup, logging, metriche — tutto on-premise</p>
+                        <p class="text-gray-400 text-sm">Archivio, backup e audit applicativo</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <span class="text-green-400 flex-shrink-0 mt-0.5">✓</span>
-                        <p class="text-gray-400 text-sm">Licenza e attivazione — nessun phone-home necessario</p>
+                        <p class="text-gray-400 text-sm">Configurazione dei profili e accesso degli operatori</p>
                     </div>
                 </div>
             </div>
@@ -757,11 +691,9 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
 
         <div class="mt-8 bg-brand-surface rounded-3xl border border-brand-teal/10 p-6 text-center">
             <p class="text-gray-400 text-sm leading-relaxed max-w-3xl mx-auto">
-                La modalita air-gap e fondamentale per settori regolamentati: <strong class="text-white">difesa</strong>,
+                La verifica degli accessi e del trattamento è importante in settori come <strong class="text-white">difesa</strong>,
                 <strong class="text-white">sanita</strong>, <strong class="text-white">infrastrutture critiche</strong>,
-                <strong class="text-white">pubblica amministrazione</strong>. In questi contesti, la possibilita di operare
-                senza alcuna connessione esterna non e un nice-to-have — e un requisito normativo. DataUnchain lo soddisfa
-                nativamente, senza workaround o configurazioni speciali.
+                <strong class="text-white">pubblica amministrazione</strong>. Prima di attivare la lettura, bisogna verificare autorizzazioni, riservatezza, rete e trattamento consentito per il tipo di documento. In ambienti completamente isolati, la lettura cloud richiede un percorso di connessione autorizzato.
             </p>
         </div>
     </div>
@@ -784,7 +716,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <span class="text-brand-tealLight text-xl font-light">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-                    <p>No, mai. Non esiste nel codice sorgente di DataUnchain una singola chiamata HTTP verso server esterni per l'invio di documenti o dati estratti. Il modello AI (VLM) gira interamente in locale tramite Ollama. Il database e locale. La coda di lavoro e locale. L'unica comunicazione in uscita consentita e quella verso il connettore ERP configurato dall'utente, che tipicamente avviene su rete locale o VPN aziendale. Puoi verificarlo tu stesso ispezionando il codice sorgente su GitHub o monitorando il traffico di rete del container con strumenti come tcpdump o Wireshark — non vedrai un singolo pacchetto diretto verso internet.</p>
+                    <p>Sì, per la lettura AI il worker invia le pagine preparate, lo schema e le istruzioni al servizio associato al documento. In produzione, la destinazione deve essere un deployment verificato su server europei. Gli originali, l’audit e le revisioni rimangono nell’archivio dell’installazione. Canali come Telegram e integrazioni esterne richiedono una valutazione a parte. Il profilo e la configurazione di rete permettono di individuare il servizio autorizzato, mentre l’audit conserva il contesto dei tentativi.</p>
                 </div>
             </details>
 
@@ -794,17 +726,17 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <span class="text-brand-tealLight text-xl font-light">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-                    <p>Si, DataUnchain supporta la modalita CPU-only. Ollama puo eseguire il VLM proprietario utilizzando solo la CPU del server, senza richiedere una GPU NVIDIA. Le prestazioni saranno inferiori: l'elaborazione di un singolo documento passera da pochi secondi (con GPU) a 30-90 secondi (solo CPU), a seconda della complessita del documento e delle specifiche del processore. Questa modalita e adatta per proof-of-concept, ambienti di test, o installazioni con volumi contenuti (fino a circa 50 documenti al giorno). Per volumi di produzione elevati, raccomandiamo una GPU NVIDIA con almeno 16GB di VRAM.</p>
+                    <p>Sì. Il modello di visione si esegue sui server del servizio AI, quindi l’host non deve caricare i pesi del modello su una GPU locale. Le risorse dell’host servono per preparare le pagine, gestire la coda e il database, conservare i documenti e servire il pannello. I tempi dipendono da dimensione e numero di pagine, rete, modello e coda. Per volumi elevati conviene misurare il flusso su documenti rappresentativi dell’uso reale.</p>
                 </div>
             </details>
 
             <details class="bg-brand-dark rounded-2xl border border-white/5 overflow-hidden">
                 <summary class="flex items-center justify-between p-6 cursor-pointer hover:bg-white/2 transition-colors">
-                    <span class="font-bold text-white">Come si aggiorna il sistema senza internet?</span>
+                    <span class="font-bold text-white">Come si aggiorna l’installazione in una rete ad accesso limitato?</span>
                     <span class="text-brand-tealLight text-xl font-light">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-                    <p>Per ambienti air-gapped, gli aggiornamenti vengono distribuiti come pacchetti offline. Le nuove immagini Docker vengono esportate con <code>docker save</code> e trasferite via supporto fisico (USB, disco esterno) al server di produzione, dove vengono importate con <code>docker load</code>. I pesi aggiornati del modello vengono trasferiti allo stesso modo. Il processo e documentato step-by-step nella guida di amministrazione. Nessun dato del sistema di produzione viene esposto durante l'aggiornamento — il trasferimento e unidirezionale: dal supporto fisico al server, mai il contrario.</p>
+                    <p>Gli aggiornamenti dell’applicazione seguono la procedura di rilascio Docker. Dove l’host non può scaricare direttamente le immagini, si possono preparare su una macchina autorizzata con <code>docker save</code> e trasferire all’host seguendo le regole della rete, usando <code>docker load</code>. Prima di aggiornare, salvare database e originali e verificare la compatibilità della configurazione. Il profilo del modello si aggiorna separatamente e i nuovi documenti usano la versione esplicitamente abilitata.</p>
                 </div>
             </details>
 
@@ -814,7 +746,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <span class="text-brand-tealLight text-xl font-light">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-                    <p>No. Il VLM proprietario utilizzato da DataUnchain opera esclusivamente in modalita inference — cioe esegue previsioni basate sui pesi del modello gia addestrato, senza mai modificarli. I tuoi documenti vengono elaborati, i dati vengono estratti, e poi il documento esce dalla memoria del modello. Non esiste alcun meccanismo di fine-tuning automatico, nessun feedback loop che aggiorna i pesi, nessuna raccolta dati per addestramento futuro. I pesi del modello sono immutabili durante l'operazione. Questa e una garanzia architetturale, non una policy: il codice semplicemente non contiene la funzionalita di training.</p>
+                    <p>Il motore elabora le pagine per la singola richiesta, secondo il profilo del servizio configurato. I risultati e le correzioni che l’operatore salva diventano revisioni e possono orientare la configurazione dei profili di lettura. Le condizioni sull’uso dei dati da parte del fornitore, incluso l’eventuale uso per addestramento, vanno verificate per il deployment di produzione.</p>
                 </div>
             </details>
 
@@ -824,7 +756,7 @@ description: "Architettura tecnica di DataUnchain: Docker, AI locale via Ollama,
                     <span class="text-brand-tealLight text-xl font-light">+</span>
                 </summary>
                 <div class="px-6 pb-6 text-gray-300 leading-relaxed">
-                    <p>DataUnchain e un software on-premise open-source — le certificazioni di sicurezza (ISO 27001, SOC 2, etc.) si applicano all'infrastruttura e ai processi dell'organizzazione che lo ospita, non al software in se. Cio che DataUnchain garantisce e un'architettura che facilita la conformita: isolamento dei dati, logging completo, autenticazione, zero dipendenze cloud, codice sorgente ispezionabile. Per le organizzazioni che necessitano di certificazioni specifiche, l'architettura on-premise di DataUnchain semplifica significativamente il percorso di certificazione perche elimina la necessita di valutare e includere fornitori cloud terzi nel perimetro di audit.</p>
+                    <p>Certificazioni come ISO 27001 e SOC 2 si valutano rispetto all’organizzazione, all’infrastruttura e ai servizi effettivamente utilizzati. DataUnchain mette a disposizione elementi utili al riesame, come volume dedicato, audit delle revisioni, accessi autenticati e profilo del modello. Nel perimetro della verifica rientrano l’host applicativo, il servizio AI e gli eventuali canali esterni.</p>
                 </div>
             </details>
 

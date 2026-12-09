@@ -179,7 +179,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
 
                 <div class="p-5 text-gray-400">Costo per pagina</div>
                 <div class="p-5 text-center text-red-400">€0.01-0.10 (cloud) + template</div>
-                <div class="p-5 text-center text-green-400">€0 — licenza flat, nessun costo/pagina</div>
+                <div class="p-5 text-center text-green-400">Licenza e consumo del motore di lettura</div>
             </div>
         </div>
     </div>
@@ -193,7 +193,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
                 <span class="text-xl">📊</span> Benchmark Certificato
             </div>
             <h2 class="text-4xl font-black font-display mb-6">Numeri reali, documenti reali</h2>
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Il nostro VLM proprietario testato su 219 documenti aziendali italiani autentici — fatture, DDT, note credito, ricevute, buste paga, contratti.</p>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Il benchmark storico del motore locale su 219 documenti aziendali italiani — fatture, DDT, note credito, ricevute, buste paga, contratti.</p>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
             <div class="bg-brand-surface rounded-2xl p-6 border border-white/5 text-center">
@@ -210,7 +210,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
             </div>
             <div class="bg-brand-surface rounded-2xl p-6 border border-white/5 text-center">
                 <div class="text-brand-tealLight font-black text-4xl font-display mb-2">~30s</div>
-                <div class="text-gray-500 text-sm">Per documento (GPU)</div>
+                <div class="text-gray-500 text-sm">Per documento nel test storico (GPU)</div>
             </div>
         </div>
         <div class="grid md:grid-cols-2 gap-8">
@@ -300,9 +300,9 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
     <div class="max-w-5xl mx-auto">
         <div class="text-center mb-10">
             <p class="text-xs font-bold uppercase tracking-widest text-brand-tealLight mb-3">Dalla visione all'integrazione</p>
-            <h2 class="text-3xl font-black font-display">Così DataUnchain vede — ed estrae — i tuoi documenti.<br><span class="gradient-text">Tutto on-premise. Tutto automatico.</span></h2>
+            <h2 class="text-3xl font-black font-display">Così DataUnchain vede — ed estrae — i tuoi documenti.<br><span class="gradient-text">Lettura AI e controllo dei dati estratti.</span></h2>
         </div>
-        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: documento in entrata, AI on-premise, dati strutturati nel gestionale"></object>
+        <object type="image/svg+xml" data="/assets/animations/pipeline-animation-v2.svg" class="w-full h-auto block" aria-label="DataUnchain pipeline: documento in entrata, lettura AI su server europei, dati strutturati nel gestionale"></object>
     </div>
 </section>
 
@@ -326,8 +326,8 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
             <div class="bg-brand-surface rounded-3xl p-8 border border-white/5 grid md:grid-cols-[auto_1fr] gap-6 items-center">
                 <div class="w-14 h-14 rounded-2xl bg-brand-emerald/20 flex items-center justify-center text-2xl">👁️</div>
                 <div>
-                    <h3 class="font-bold mb-1">2. Il VLM proprietario lo analizza</h3>
-                    <p class="text-gray-400 text-sm">Il nostro modello Vision AI proprietario "vede" il documento, comprende layout e contenuto, estrae tutti i campi richiesti in un JSON strutturato. Gira 100% in locale tramite Ollama — nessun dato va al cloud.</p>
+                    <h3 class="font-bold mb-1">2. Il motore di visione AI lo analizza</h3>
+                    <p class="text-gray-400 text-sm">Il modello di visione legge il documento, interpreta tabelle e layout ed estrae i campi richiesti in JSON. DataUnchain prepara le pagine e le invia al profilo di lettura autorizzato. La produzione richiede server europei verificati, mentre gli originali restano nell’archivio dell’installazione.</p>
                 </div>
             </div>
             <div class="bg-brand-surface rounded-3xl p-8 border border-white/5 grid md:grid-cols-[auto_1fr] gap-6 items-center">
@@ -346,8 +346,8 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
             </div>
         </div>
         <div class="mt-12 bg-brand-teal/5 border border-brand-teal/20 rounded-3xl p-8 text-center">
-            <p class="text-brand-tealLight font-bold text-lg mb-2">Tutto in locale. Tutto automatico.</p>
-            <p class="text-gray-400">Nessun dato lascia la tua rete. Nessuna API cloud. Nessun costo per pagina. Nessun template da mantenere. Il VLM è la differenza tra un software che riconosce caratteri e uno che comprende documenti.</p>
+            <p class="text-brand-tealLight font-bold text-lg mb-2">Lettura AI e verifica sull’originale.</p>
+            <p class="text-gray-400">Il modello di visione interpreta layout e relazioni tra campi. I risultati si possono verificare sull’originale, senza mantenere un template geometrico per ogni pagina. Per la produzione si verificano anche il deployment europeo, le condizioni di trattamento e i costi della lettura.</p>
         </div>
     </div>
 </section>
@@ -370,7 +370,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Su singola pagina, l'OCR puro è più veloce (~1-2 secondi vs ~30 secondi del VLM su GPU). Ma l'OCR richiede poi il template matching, la validazione e spesso la correzione manuale degli errori. Il tempo totale end-to-end — dall'arrivo del documento al dato corretto nel gestionale — è comparabile o inferiore con il VLM, perché non c'è correzione manuale da fare.
+                    Sulla singola pagina, l’OCR puro può trascrivere il testo rapidamente. Vanno poi considerati abbinamento dei campi, validazione e correzione degli errori. Il confronto con un VLM deve misurare il tempo totale, dall’arrivo del documento ai dati approvati: contano il numero di pagine, la chiamata al servizio e il lavoro di revisione.
                 </div>
             </details>
             <details class="group bg-brand-dark border border-white/5 rounded-[2rem] p-6 hover:shadow-md transition-all cursor-pointer">
@@ -381,7 +381,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    Per la massima velocità (~30 secondi/documento) sì, serve una GPU NVIDIA con almeno 16GB di VRAM. Ma DataUnchain funziona anche in modalità CPU: più lento (~3-5 minuti/documento) ma perfettamente funzionante per volumi bassi. Con i bundle DataUnchain l'hardware è incluso e preconfigurato.
+                    Il modello di visione gira sui server del servizio AI. L’host dell’installazione usa le proprie risorse per preparare le pagine, conservare l’archivio e mostrare i dati da verificare. Durante la configurazione si controllano la connessione consentita, il numero di pagine previsto e i tempi di elaborazione del modello.
                 </div>
             </details>
             <details class="group bg-brand-dark border border-white/5 rounded-[2rem] p-6 hover:shadow-md transition-all cursor-pointer">
@@ -414,7 +414,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
                     </span>
                 </summary>
                 <div class="mt-4 text-gray-400 leading-relaxed">
-                    I servizi OCR cloud (AWS Textract, Azure Form Recognizer) addebitano per pagina: €0.01-€0.10/pagina. Per una PMI con 5.000 pagine/mese = €600-€6.000/anno solo di elaborazione, più i costi dei template. DataUnchain ha una licenza flat annuale (da €1.200) senza costi per pagina. Al volume di 5.000 pagine/mese, il breakeven è al mese 2-3. Dopo è tutto risparmio — per sempre.
+                    Alcuni servizi OCR tariffano a pagina. Per confrontarli con DataUnchain occorre considerare licenza, consumo del motore AI, eventuali riletture e lavoro necessario per correggere i dati. Un confronto su 5.000 pagine al mese deve usare il profilo di produzione, il numero di documenti e i tempi di revisione effettivi. La stima cambia con qualità delle scansioni e complessità delle tabelle.
                 </div>
             </details>
         </div>
@@ -428,7 +428,7 @@ description: "Confronto tecnico tra Vision Language Model e OCR tradizionale per
             Pronto a superare l'OCR?
         </h2>
         <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
-            Scopri cosa può fare il nostro VLM proprietario con i tuoi documenti. Richiedi una demo o entra nel programma Early Adopter per provarlo gratuitamente per 6 mesi.
+            Scopri come DataUnchain legge i documenti e come l’operatore può verificare i dati estratti. Richiedi una demo o entra nel programma Early Adopter per provarlo gratuitamente per 6 mesi.
         </p>
         <div class="flex gap-4 justify-center flex-wrap">
             <a href="https://forms.gle/W8se678dXtV8fEdk7" target="_blank" rel="noopener"

@@ -13,7 +13,7 @@ author: Antonio Trento
     <div class="mb-8">
       <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Blog · 15 Marzo 2026</span>
       <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">Architettura di un Sistema di Elaborazione Documenti con AI: Guida Tecnica</h1>
-      <p class="text-gray-400 text-lg leading-relaxed">Come è fatto internamente un sistema di elaborazione documenti con AI? Questa guida tecnica spiega l'architettura layer per layer, con diagrammi, schema del database, e le decisioni di design che fanno la differenza in produzione.</p>
+      <p class="text-gray-400 text-lg leading-relaxed">Come è fatto internamente un sistema di elaborazione documenti con AI? Questa guida tecnica spiega l'architettura layer per layer, con diagrammi, schema del database, e le decisioni di design che fanno la differenza in produzione. Gli esempi comprendono l’architettura locale storica. Nel flusso attuale, DataUnchain conserva l’archivio nell’installazione e richiede un deployment europeo verificato del servizio di lettura per la produzione.</p>
     </div>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">

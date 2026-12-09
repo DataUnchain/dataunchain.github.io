@@ -71,7 +71,7 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
                     </div>
                     <div>
                         <h3 class="text-lg font-bold font-display mb-1">Pipeline AI Vision-Native</h3>
-                        <p class="text-gray-500 text-sm">Il nostro VLM proprietario analizza i documenti come immagini, pagina per pagina. Nessun OCR tradizionale, nessun template, nessun layout fisso. Il modello "vede" il documento e ne comprende la struttura semantica — tabelle, intestazioni, note a piè di pagina, timbri e scritte a mano incluse. Supporto completo multi-pagina per fatture, DDT e contratti di qualsiasi lunghezza.</p>
+                        <p class="text-gray-500 text-sm">Il modello di visione configurato analizza i documenti come immagini, pagina per pagina. Nessun OCR tradizionale, nessun template, nessun layout fisso. Il modello "vede" il documento e ne comprende la struttura semantica — tabelle, intestazioni, note a piè di pagina, timbri e scritte a mano incluse. Supporto completo multi-pagina per fatture, DDT e contratti di qualsiasi lunghezza.</p>
                     </div>
                 </div>
             </div>
@@ -187,8 +187,8 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
                         <svg class="w-5 h-5 text-brand-emeraldLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold font-display mb-1">100% On-Premise, Zero Cloud</h3>
-                        <p class="text-gray-500 text-sm">Nessun dato esce dalla tua rete. Mai. Il VLM gira localmente sulla tua GPU, i dati restano nel tuo PostgreSQL, i documenti restano nel tuo filesystem. Non c'è nessun server remoto, nessuna telemetria, nessuna chiamata API esterna. Conformità GDPR nativa, senza bisogno di DPA con terze parti. Il tuo dato è tuo — punto.</p>
+                        <h3 class="text-lg font-bold font-display mb-1">Archivio dedicato e lettura AI europea</h3>
+                        <p class="text-gray-500 text-sm">Gli originali, i dati estratti e le revisioni restano nell’installazione. Il motore di visione riceve le pagine preparate e restituisce i campi strutturati. Per la produzione è richiesto un deployment su server europei con perimetro di trattamento verificato. Accessi, conservazione e accordi si valutano in base al servizio configurato.</p>
                     </div>
                 </div>
             </div>
@@ -305,10 +305,10 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
 
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
                 <div class="w-12 h-12 rounded-2xl bg-yellow-500/20 flex items-center justify-center text-2xl mb-6">⚡</div>
-                <h3 class="text-xl font-bold mb-3 font-display">Batch Parallelo Multi-GPU</h3>
-                <p class="text-gray-500 text-sm mb-4">Per le aziende che elaborano centinaia o migliaia di documenti al giorno, il processing diventa parallelo. Più GPU lavorano in contemporanea, con un load balancer intelligente che distribuisce i documenti in base alla complessità stimata. L'obiettivo è elaborare 1.000 pagine all'ora su un setup con due GPU consumer-grade. Nessun cloud, nessun costo variabile.</p>
+                <h3 class="text-xl font-bold mb-3 font-display">Elaborazione parallela dei lotti</h3>
+                <p class="text-gray-500 text-sm mb-4">Per le aziende che elaborano centinaia o migliaia di documenti al giorno, il lavoro viene distribuito tra job persistenti. La capacità dipende dal numero di pagine, dal profilo modello, dai limiti del servizio e dal livello di concorrenza. L’obiettivo è sostenere volumi elevati in modo prevedibile, misurando tempi, consumi e lavoro di revisione.</p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="text-xs px-2 py-1 rounded-lg bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Multi-GPU</span>
+                    <span class="text-xs px-2 py-1 rounded-lg bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Lotti paralleli</span>
                     <span class="text-xs px-2 py-1 rounded-lg bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">Parallelo</span>
                 </div>
             </div>
@@ -436,7 +436,7 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
                 <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl mb-6">☁️</div>
                 <h3 class="text-xl font-bold mb-3 font-display">SaaS Ibrido Opzionale</h3>
-                <p class="text-gray-500 text-sm">Per le aziende che preferiscono non gestire infrastruttura, offriremo un'opzione SaaS ibrida. Il VLM girerà nel nostro data center europeo (GDPR compliant), ma il cliente potrà scegliere di mantenere i dati estratti solo nel proprio database locale. Un modello flessibile che preserva la privacy dei dati sensibili pur offrendo la comodità del cloud per l'inferenza AI. L'opzione on-premise resterà sempre disponibile per chi la preferisce.</p>
+                <p class="text-gray-500 text-sm">Per le aziende che preferiscono delegare la gestione dell’installazione, la roadmap prevede un’opzione gestita. Il cliente può definire dove conservare originali e risultati, mentre per l’inferenza in produzione serve un deployment su server europei verificati. La separazione tra lettura e archivio permette di scegliere infrastruttura e condizioni di trattamento adatte all’organizzazione.</p>
             </div>
 
             <div class="card-glow bg-brand-surface rounded-3xl p-8">
@@ -533,7 +533,7 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
                         <span class="text-sm text-gray-500">Marzo 2026</span>
                     </div>
                     <h3 class="text-xl font-bold font-display mb-2">v2.1 — Prodotto Base</h3>
-                    <p class="text-gray-500 text-sm">Pipeline AI vision-native, 95,5% accuratezza, 18 connettori output, 5 canali input, dashboard human-in-the-loop, auto-learning JSONL, validazione FatturaPA XSD, Universal RPA Engine, Docker Compose, 100% on-premise.</p>
+                    <p class="text-gray-500 text-sm">Pipeline AI vision-native, 95,5% di accuratezza nel benchmark storico, 18 connettori output, 5 canali input, dashboard human-in-the-loop, auto-learning JSONL, validazione FatturaPA XSD, Universal RPA Engine e Docker Compose. Il percorso di produzione richiede la lettura AI in Europa.</p>
                 </div>
             </div>
 
@@ -559,7 +559,7 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
                         <span class="text-sm text-gray-500">Q3 2026</span>
                     </div>
                     <h3 class="text-xl font-bold font-display mb-2">v2.8 — Scalabilità</h3>
-                    <p class="text-gray-500 text-sm">Auto-learning avanzato, fine-tuning per fornitore (99%+), batch parallelo multi-GPU, classificazione automatica tipo documento, multi-lingua europeo, API v2 con webhook.</p>
+                    <p class="text-gray-500 text-sm">Apprendimento avanzato, profili per fornitore, elaborazione parallela di lotti, classificazione automatica dei documenti, multilingua europeo e API v2 con webhook.</p>
                 </div>
             </div>
 
@@ -643,11 +643,11 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
 
             <details class="group card-glow bg-brand-dark rounded-3xl overflow-hidden">
                 <summary class="cursor-pointer px-8 py-6 flex items-center justify-between text-lg font-bold font-display hover:text-brand-tealLight transition-colors">
-                    DataUnchain resterà sempre on-premise?
+                    Posso tenere l’archivio nella mia infrastruttura?
                     <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </summary>
                 <div class="px-8 pb-6 text-gray-400 text-sm leading-relaxed">
-                    L'opzione on-premise resterà sempre disponibile — è il nostro DNA e la nostra promessa fondamentale. Nel 2027 potremmo aggiungere un'opzione SaaS ibrida per chi preferisce non gestire infrastruttura, ma sarà sempre una scelta dell'azienda, mai un obbligo. Il valore fondamentale di DataUnchain — i tuoi dati restano tuoi — non cambierà mai. L'opzione cloud, se e quando arriverà, sarà progettata per preservare questo principio con data center europei e separazione tra elaborazione e storage.
+                    L’applicazione e l’archivio possono essere installati nella tua infrastruttura. La lettura avviene attraverso il servizio AI configurato. Per i documenti aziendali reali, il deployment deve avere un perimetro europeo verificato. L’opzione gestita in roadmap riguarda l’installazione dell’applicazione: la scelta di dove conservare gli originali resta distinta dalle condizioni del motore di lettura. In ogni configurazione, il team può definire chi accede all’archivio e quali canali sono autorizzati a inviare documenti. Le verifiche sui canali restano distinte da quelle sul modello, perché possono coinvolgere fornitori diversi e condizioni di trattamento specifiche.
                 </div>
             </details>
 
@@ -657,7 +657,7 @@ description: "La roadmap di DataUnchain: dal prodotto attuale alla v3.0. Nuove i
                     <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </summary>
                 <div class="px-8 pb-6 text-gray-400 text-sm leading-relaxed">
-                    Il requisito principale è una GPU con almeno 8 GB di VRAM per il VLM — una NVIDIA RTX 3060 o superiore è sufficiente. Il resto è standard: 16 GB di RAM, 50 GB di disco per il sistema e i modelli, Docker installato. Per volumi elevati (v2.8+), consigliamo due GPU per l'elaborazione parallela. Non servono server enterprise o hardware specializzato — DataUnchain è progettato per girare su hardware consumer-grade disponibile in qualsiasi negozio di informatica.
+                    CPU, RAM e spazio servono per preparare le pagine, tenere il database e l’archivio, gestire la coda e servire il pannello web. Il motore di visione è eseguito sui server del servizio AI. Configura Docker su un host accessibile agli operatori e autorizza la connessione al deployment verificato. Per volumi elevati, dimensiona l’installazione sul numero di pagine e sul carico di revisione.
                 </div>
             </details>
         </div>

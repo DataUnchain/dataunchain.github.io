@@ -13,7 +13,7 @@ description: "What is AI document parsing? How it works, what it can extract, ho
 
     <span class="text-brand-tealLight text-xs font-bold uppercase tracking-widest">Reference · 2026</span>
     <h1 class="text-4xl lg:text-5xl font-black font-display mt-4 mb-6">AI Document Parsing Explained: From Raw Documents to Structured Data</h1>
-    <p class="text-gray-400 text-lg leading-relaxed">Parsing a document means converting its unstructured content into structured data that software can use. For decades this was expensive, fragile, and human-intensive. AI — specifically vision-language models — has fundamentally changed what is possible. This article explains how document parsing works, what it can extract, where it struggles, and how to build a production-grade parsing pipeline.</p>
+    <p class="text-gray-400 text-lg leading-relaxed">Parsing a document means converting its unstructured content into structured data that software can use. For decades this was expensive, fragile, and human-intensive. AI — specifically vision-language models — has fundamentally changed what is possible. This article explains how document parsing works, what it can extract, where it struggles, and how to build a production-grade parsing pipeline. The historical model examples illustrate parsing techniques. For live use, DataUnchain keeps an application archive and requires a verified European deployment of the configured reading service.</p>
 
     <div class="prose prose-invert prose-lg max-w-none text-gray-300 leading-relaxed space-y-6">
 
@@ -307,7 +307,7 @@ Structured extraction result {field: value, ...}</pre></div>
     <div class="mt-16 pt-8 border-t border-white/10">
       <div class="bg-gradient-to-r from-brand-teal/20 to-brand-emerald/20 border border-brand-teal/30 rounded-3xl p-8 text-center">
         <h3 class="text-2xl font-black font-display text-white mb-3">Ready to automate your document workflows?</h3>
-        <p class="text-gray-400 mb-6">DataUnchain processes your documents locally. No cloud, no data exposure, no subscriptions.</p>
+        <p class="text-gray-400 mb-6">DataUnchain keeps originals and revisions in the installation. Production document reading requires a verified service on European servers.</p>
         <a href="mailto:info@dataunchain.com?subject=Demo Request — DataUnchain" class="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-brand-teal to-brand-emerald text-white font-bold rounded-full hover:opacity-90 transition-opacity">Request a Demo →</a>
       </div>
     </div>

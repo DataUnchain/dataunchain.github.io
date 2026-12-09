@@ -3,7 +3,7 @@ layout: default
 title: "Privacy Policy — DataUnchain"
 lang: en
 locale: en_US
-description: "DataUnchain Privacy Policy — 100% offline, no data collection, no telemetry, no cloud dependency."
+description: "DataUnchain Privacy Policy — dedicated archive, AI document processing and verified European processing required for production."
 ---
 
 <section class="pt-36 pb-10 px-6 bg-brand-dark">
@@ -12,7 +12,7 @@ description: "DataUnchain Privacy Policy — 100% offline, no data collection, n
             class="inline-block px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold tracking-widest uppercase mb-6">
             🔒 Privacy</div>
         <h1 class="text-5xl font-black font-display mb-6">Privacy Policy</h1>
-        <p class="text-gray-400 text-lg">Last updated: March 2026</p>
+        <p class="text-gray-400 text-lg">Last updated: December 2026</p>
     </div>
 </section>
 
@@ -21,41 +21,33 @@ description: "DataUnchain Privacy Policy — 100% offline, no data collection, n
 
         <div class="bg-green-500/5 border border-green-500/20 rounded-2xl p-6 mb-8">
             <h3 class="text-green-400 font-black font-display text-lg mb-3">🛡️ The Short Version</h3>
-            <p class="text-gray-400 text-sm mb-0"><strong class="text-white">DataUnchain does not collect, transmit, or
-                    store any of your data.</strong> Everything runs on your hardware. No telemetry, no analytics, no
-                cloud calls — ever. Your documents never leave your machine.</p>
+            <p class="text-gray-400 text-sm mb-0"><strong class="text-white">Original documents, extracted data and revisions are kept in the DataUnchain installation.</strong> To read a document, the installation sends prepared pages to the authorised AI service. Production use requires a verified deployment on European servers and processing terms assessed for the installation.</p>
         </div>
 
         <h2 class="text-2xl font-black font-display text-white">1. About DataUnchain</h2>
         <p>DataUnchain ("Software") is an enterprise, self-hosted AI document data extraction engine. It is authored and
             maintained by <strong>Antonio Trento</strong>.</p>
-        <p>The Software is designed to run <strong>entirely offline</strong> on the user's own hardware using Docker. No
-            internet connection is required after initial setup.</p>
+        <p>The Software is designed to use <strong>a dedicated archive</strong> and a separately configured AI reading service. The installation must be able to connect to the approved service to read documents.</p>
 
-        <h2 class="text-2xl font-black font-display text-white">2. Data Collection by the Software</h2>
-        <p><strong class="text-green-400">None.</strong> DataUnchain:</p>
+        <h2 class="text-2xl font-black font-display text-white">2. Data Processed by the Software</h2>
+        <p><strong class="text-green-400">Documents and operational records.</strong> DataUnchain:</p>
         <ul class="space-y-2 text-gray-400">
-            <li>Does <strong class="text-white">not</strong> collect personal data</li>
-            <li>Does <strong class="text-white">not</strong> send telemetry or usage analytics</li>
-            <li>Does <strong class="text-white">not</strong> phone home or verify licences online</li>
-            <li>Does <strong class="text-white">not</strong> transmit document contents to any external server</li>
-            <li>Does <strong class="text-white">not</strong> require an internet connection to operate</li>
+            <li>The application <strong class="text-white">stores</strong> originals and extracted data, which may contain personal data</li>
+            <li>The application <strong class="text-white">records</strong> job status, processing attempts and operator activity for audit</li>
+            <li>The application <strong class="text-white">uses</strong> configured service credentials to access the reading engine</li>
+            <li>The worker <strong class="text-white">sends</strong> prepared pages, instructions and schema to the authorised AI service</li>
+            <li>Document reading <strong class="text-white">requires</strong> a connection to the service for extraction and rereading</li>
         </ul>
-        <p>All AI inference (our proprietary Vision Language Model via Ollama) runs locally inside Docker containers on your machine. Extracted
-            data is saved to a local PostgreSQL database and local file exports — both within your own infrastructure.
+        <p>The vision model reads the submitted pages and returns structured data. The installation’s database holds revisions, attempt records and results. Its storage volumes retain the originals and any exports. External intake channels or downstream integrations process data according to their own terms.
         </p>
 
         <h2 class="text-2xl font-black font-display text-white">3. Data Processing Architecture</h2>
         <p>DataUnchain's architecture is <strong>privacy by design</strong>:</p>
         <ul class="space-y-2 text-gray-400">
-            <li><strong class="text-white">Air-Gapped:</strong> The entire stack (Ollama + Processor + PostgreSQL) runs
-                inside Docker with no outbound network access required</li>
-            <li><strong class="text-white">No Cloud Dependencies:</strong> No AWS, Google Cloud, OpenAI, or any external
-                API is used</li>
-            <li><strong class="text-white">No Third-Party Data Sharing:</strong> Your documents and extracted data stay
-                on your hardware</li>
-            <li><strong class="text-white">User-Controlled Storage:</strong> All output (JSON, Excel, PostgreSQL) is
-                stored in volumes you control</li>
+            <li><strong class="text-white">Dedicated Installation:</strong> Application services and storage are managed in the Docker deployment</li>
+            <li><strong class="text-white">AI Reading Engine:</strong> Prepared pages are sent to the configured service. Production requires a verified European processing boundary</li>
+            <li><strong class="text-white">External Services:</strong> Check providers and applicable terms for the reading service, intake channels and any integrations</li>
+            <li><strong class="text-white">User-Controlled Storage:</strong> Originals, extraction results and revisions are stored in the installation’s volumes</li>
         </ul>
 
         <h2 class="text-2xl font-black font-display text-white">4. This Website (dataunchain.com)</h2>
@@ -64,14 +56,13 @@ description: "DataUnchain Privacy Policy — 100% offline, no data collection, n
         <p>External resources loaded by this site (e.g., Google Fonts, Font Awesome, Tailwind CSS CDN) are subject to
             their respective providers' privacy policies.</p>
 
-        <h2 class="text-2xl font-black font-display text-white">5. GDPR Compliance</h2>
-        <p>Because DataUnchain processes data <strong>exclusively on your infrastructure</strong>, with no data leaving
-            your device:</p>
+        <h2 class="text-2xl font-black font-display text-white">5. GDPR and Processing Boundary</h2>
+        <p>Before processing <strong>live business documents</strong>, verify:</p>
         <ul class="space-y-2 text-gray-400">
-            <li>No Data Processing Agreement (DPA) is required with the author</li>
-            <li>No data transfers occur — compliant with EU data residency requirements</li>
-            <li>The user is both the data controller and data processor</li>
-            <li>No sub-processors are involved</li>
+            <li>The parties’ roles and the processing agreements that apply</li>
+            <li>The European processing location of the actual AI deployment</li>
+            <li>Access, purpose, retention, deletion and security measures</li>
+            <li>Any sub-processors and separately authorised intake channels</li>
         </ul>
 
         <h2 class="text-2xl font-black font-display text-white">6. Contact</h2>
