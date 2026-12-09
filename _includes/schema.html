@@ -1,0 +1,23 @@
+{%- assign schema_website_url = '/' | absolute_url -%}
+{%- assign schema_website_id = schema_website_url | append: '#website' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  {% if include.web_page -%}
+  "@type": "WebPage",
+  "@id": {{ page.url | absolute_url | append: '#webpage' | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page.title | default: site.title | jsonify }},
+  "description": {{ page.description | default: site.description | normalize_whitespace | jsonify }},
+  "inLanguage": {{ page.lang | jsonify }},
+  "isPartOf": { "@id": {{ schema_website_id | jsonify }} }
+  {%- else -%}
+  "@type": "WebSite",
+  "@id": {{ schema_website_id | jsonify }},
+  "url": {{ schema_website_url | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "description": {{ site.description | normalize_whitespace | jsonify }},
+  "inLanguage": {{ include.languages | split: ',' | jsonify }}
+  {%- endif %}
+}
+</script>

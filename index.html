@@ -1,7 +1,16 @@
+---
+layout: null
+sitemap: false
+---
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <link rel="canonical" href="{{ '/en/' | absolute_url | escape }}">
+    <link rel="alternate" hreflang="it" href="{{ '/it/' | absolute_url | escape }}">
+    <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url | escape }}">
+    <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url | escape }}">
+    {% include schema.html languages="it,en" %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DataUnchain — Local AI Document Data Extraction</title>
